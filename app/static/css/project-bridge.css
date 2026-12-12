@@ -95,6 +95,8 @@
 .boston :is(.bos-selected-project, .bos-featured-flow-card)[data-project="infierno"] { --project-accent: #d5a079 !important; }
 .boston :is(.bos-selected-project, .bos-featured-flow-card)[data-project="gridiron"] { --project-accent: #b9ca8e !important; }
 .boston :is(.bos-selected-project, .bos-featured-flow-card)[data-project="further-in"] { --project-accent: #d0c98e !important; }
+.boston :is(.bos-selected-project, .bos-featured-flow-card)[data-project="dayboard"] { --project-accent: #a3d8d0 !important; }
+.boston :is(.bos-selected-project, .bos-featured-flow-card)[data-project="mayhem-managed"] { --project-accent: #d3b6f0 !important; }
 
 .boston #work .bos-selected-project:hover,
 .boston #guided-flow [data-project-showcase="selected-v2"] .bos-featured-flow-card:hover {
@@ -107,8 +109,8 @@
     flex: 0 0 auto;
     width: 100%;
     height: auto;
-    aspect-ratio: 12 / 7;
-    object-fit: cover;
+    aspect-ratio: 640 / 300;
+    object-fit: contain;
     border-bottom: 1px solid rgba(244, 241, 234, 0.14);
     background: #111717;
 }

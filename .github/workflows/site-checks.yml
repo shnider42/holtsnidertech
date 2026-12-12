@@ -35,16 +35,16 @@ jobs:
       - name: Install Chromium for browser tests
         run: python -m playwright install --with-deps chromium
 
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+
       - name: Compile Python
         run: python -m compileall -q app
 
       - name: Run site tests
         run: python -m pytest -q
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v7
-        with:
-          node-version: "22"
 
       - name: Check active JavaScript syntax
         run: |

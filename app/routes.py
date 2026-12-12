@@ -1,4 +1,5 @@
 from pathlib import Path
+from datetime import date
 import unicodedata
 
 from flask import Blueprint, Response, jsonify, redirect, render_template, request, url_for
@@ -8,6 +9,8 @@ from app.project_catalog import get_featured_projects, get_projects
 main = Blueprint("main", __name__)
 
 PROJECT_TYPES = {"games": "Games", "tools": "Tools", "catch-up": "Catch up", "stories": "Stories & culture"}
+PROJECT_SORTS = {"updated", "newest", "oldest", "name", "type"}
+DEVICE_LABELS = {"desktop": "Best on desktop", "mobile": "Best on mobile", "both": "Mobile & desktop"}
 
 
 def _project_records():
@@ -15,13 +18,25 @@ def _project_records():
     artwork = Path(__file__).parent / "static" / "img" / "projects"
     result = get_projects()
     for project in result:
-        art = project["art"] if (artwork / (project["art"] + ".svg")).is_file() else "dayboard"
+        art = project["art"] if (artwork / (project["art"] + ".svg")).is_file() else "project"
         project["art_url"] = url_for("static", filename=f"img/projects/{art}.svg")
     return result
 
 
 def _search_text(value):
     return "".join(c for c in unicodedata.normalize("NFKD", value) if not unicodedata.combining(c)).lower()
+
+
+def _project_date_label(project):
+    updated = project.get("updatedAt")
+    value = updated or project.get("createdAt")
+    if not value or (not updated and project.get("datePrecision") == "unknown"):
+        return "Date not recorded"
+    recorded = date.fromisoformat(value)
+    month = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")[recorded.month - 1]
+    if not updated and project.get("datePrecision") == "month":
+        return f"Added ~ {month} {recorded.year}"
+    return f"{'Updated' if updated else 'Added'} {month} {recorded.day}, {recorded.year}"
 
 
 @main.route("/")
@@ -40,9 +55,9 @@ def projects():
     if project_type not in PROJECT_TYPES:
         project_type = "all"
     query = request.args.get("q", "")[:200].strip()
-    sort = request.args.get("sort", "newest")
-    if sort not in {"newest", "oldest", "name", "type"}:
-        sort = "newest"
+    sort = request.args.get("sort", "updated")
+    if sort not in PROJECT_SORTS:
+        sort = "updated"
     kind = request.args.get("kind", "")[:80] if project_type == "games" else ""
     tokens = _search_text(query).split()
     visible = []
@@ -53,25 +68,29 @@ def projects():
             continue
         searchable = _search_text(" ".join([
             *(str(project.get(key, "")) for key in
-              ("title", "subtitle", "description", "id", "type", "subtype", "url")),
+              ("title", "subtitle", "description", "updateSummary", "id", "type", "subtype", "url")),
             PROJECT_TYPES[project["type"]], *project.get("aliases", []), *project.get("tags", []),
         ]))
         if all(token in searchable for token in tokens):
             visible.append(project)
-    visible.sort(key=lambda p: p["title"].casefold())
-    if sort in {"newest", "oldest"}:
-        dated = [p for p in visible if p.get("datePrecision") != "unknown" and p.get("createdAt")]
-        unknown = [p for p in visible if p not in dated]
-        dated.sort(key=lambda p: p["createdAt"], reverse=sort == "newest")
-        visible = dated + unknown
+    visible.sort(key=lambda p: (_search_text(p["title"]), p["id"]))
+    if sort in {"updated", "newest", "oldest"}:
+        updated = [p for p in visible if p.get("updatedAt")] if sort == "updated" else []
+        updated.sort(key=lambda p: p["updatedAt"], reverse=True)
+        remaining = [p for p in visible if p not in updated]
+        dated = [p for p in remaining if p.get("datePrecision") != "unknown" and p.get("createdAt")]
+        unknown = [p for p in remaining if p not in dated]
+        dated.sort(key=lambda p: p["createdAt"], reverse=sort != "oldest")
+        visible = updated + dated + unknown
     elif sort == "type":
-        visible.sort(key=lambda p: (PROJECT_TYPES[p["type"]], p["title"].casefold()))
+        visible.sort(key=lambda p: (PROJECT_TYPES[p["type"]], _search_text(p["title"]), p["id"]))
     return render_template(
         "projects.html", business_name="Holtsnider Tech", catalog=catalog,
         visible_projects=visible, featured_projects=get_featured_projects(catalog),
         project_types=PROJECT_TYPES, project_count=len(catalog),
         active_type=project_type, query=query, sort=sort, kind=kind,
         game_kinds=sorted({p["subtype"] for p in catalog if p["type"] == "games"}),
+        project_date_label=_project_date_label, device_labels=DEVICE_LABELS,
     )
 
 

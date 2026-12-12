@@ -78,6 +78,12 @@ def test_category_search_and_sort_show_the_right_visible_projects(projects_page)
     catalog = current_catalog(page)
     by_id = {project["id"]: project for project in catalog}
     expect(visible_cards(page)).to_have_count(len(catalog))
+    expect(page.get_by_label("Sort", exact=True)).to_have_value("updated")
+    ordered = [by_id[project_id] for project_id in visible_ids(page)]
+    with_updates = [project for project in ordered if project.get("updatedAt")]
+    assert ordered[:len(with_updates)] == with_updates
+    assert [project["updatedAt"] for project in with_updates] == sorted(
+        [project["updatedAt"] for project in with_updates], reverse=True)
 
     category(page, "Games").click()
     games = {project["id"] for project in catalog if project["type"] == "games"}
@@ -101,6 +107,32 @@ def test_category_search_and_sort_show_the_right_visible_projects(projects_page)
         ordered = [by_id[project_id] for project_id in visible_ids(page)]
         dated = [project["createdAt"] for project in ordered if project["datePrecision"] != "unknown"]
         assert dated == sorted(dated, reverse=reverse)
+
+
+def test_recorded_changes_and_device_guidance_are_available_in_both_views(projects_page):
+    page = projects_page
+    catalog = current_catalog(page)
+    project = next(project for project in catalog
+                   if project.get("updatedAt") and project.get("updateSummary")
+                   and project.get("device", {}).get("note"))
+    card = page.locator(f'#project-grid [data-project="{project["id"]}"]')
+    expect(card.locator(".pr-project-date")).to_contain_text("Updated ")
+    expect(card.locator(".pr-update p")).to_be_hidden()
+    card.locator(".pr-update > summary").click()
+    expect(card.locator(".pr-update p")).to_have_text(project["updateSummary"])
+    expect(card.locator(".pr-update p")).to_be_visible()
+    if project.get("updateSource"):
+        expect(card.get_by_role("link", name="View update record")).to_have_attribute("href", project["updateSource"])
+    card.locator(".pr-device > summary").click()
+    expect(card.locator(".pr-device p")).to_have_text(project["device"]["note"])
+    assert_no_card_overflow(page)
+
+    page.get_by_role("button", name="List", exact=True).click()
+    card.locator(".pr-update > summary").click()
+    card.locator(".pr-device > summary").click()
+    expect(card.locator(".pr-update p")).to_be_visible()
+    expect(card.locator(".pr-device p")).to_be_visible()
+    assert_no_card_overflow(page)
 
 
 def test_filter_url_survives_reload_and_browser_back(projects_page):

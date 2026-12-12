@@ -55,8 +55,8 @@ document.addEventListener("DOMContentLoaded", () => {
             const art = element("img", "bos-project-art");
             art.src = project.art_url;
             art.alt = "";
-            art.width = 720;
-            art.height = 420;
+            art.width = 640;
+            art.height = 300;
             art.loading = "lazy";
             art.decoding = "async";
             card.appendChild(art);
@@ -88,8 +88,8 @@ document.addEventListener("DOMContentLoaded", () => {
         const intro = element("p", "bos-project-showcase-intro");
         intro.dataset.projectShowcaseIntro = "true";
         intro.append(
-            element("strong", "", "A few things I've built"),
-            element("span", "", "Information people can use, tools they can explore, and games they can play. Each starts with a different audience and a practical design problem."),
+            element("strong", "", "See the approach in working tools"),
+            element("span", "", "Plan the next step with Dayboard, keep client context together with Mayhem Managed, or explore how evidence and recurring information can become useful tools."),
         );
 
         const links = element("div", "bos-project-directory-actions");

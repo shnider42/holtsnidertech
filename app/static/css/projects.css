@@ -1,4 +1,13 @@
 /* Carry the homepage's established type through the project collection. */
+.pr-sort-help { margin: 10px 0 0; color: var(--pr-muted); font-size: 11px; }
+.pr-project-context { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px 18px; margin: 0 0 17px; }
+.pr-project-detail { color: var(--pr-muted); font-size: 11px; min-width: 0; }
+.pr-project-detail summary { cursor: pointer; color: var(--pr-teal); padding: 6px 0; min-height: 32px; }
+.pr-project-detail[open] { flex-basis: 100%; }
+.pr-project-detail p { margin: 5px 0 7px; line-height: 1.65; overflow-wrap: anywhere; }
+.projects-page .pr-project-detail a { text-decoration: underline; text-underline-offset: 3px; }
+.pr-project-detail a:hover { color: var(--pr-text); }
+.pr-device-label { color: var(--pr-muted); font-size: 11px; padding: 4px 0; }
 .projects-page {
     --pr-bg: #0c1012;
     --pr-surface: #141a1d;

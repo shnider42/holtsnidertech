@@ -67,8 +67,9 @@
           <input type="hidden" name="type" value="{{ active_type }}" />
           <div class="pr-search-field"><label for="project-search" class="pr-sr-only">Search projects</label><span aria-hidden="true">⌕</span><input id="project-search" type="search" name="q" placeholder="Search a project, topic, or idea…" value="{{ query }}" maxlength="200" autocomplete="off" /><button type="submit">Search</button></div>
           <div class="pr-kind-field" {% if active_type != 'games' %}hidden{% endif %}><label for="project-kind">Kind</label><select id="project-kind" name="kind"><option value="">All games</option>{% for game_kind in game_kinds %}<option value="{{ game_kind }}" {% if kind == game_kind %}selected{% endif %}>{{ game_kind }}</option>{% endfor %}</select></div>
-          <div class="pr-sort-field"><label for="project-sort">Sort</label><select id="project-sort" name="sort"><option value="newest" {% if sort == 'newest' %}selected{% endif %}>Newest first</option><option value="oldest" {% if sort == 'oldest' %}selected{% endif %}>Oldest first</option><option value="name" {% if sort == 'name' %}selected{% endif %}>Name A–Z</option><option value="type" {% if sort == 'type' %}selected{% endif %}>Project type</option></select></div>
+          <div class="pr-sort-field"><label for="project-sort">Sort</label><select id="project-sort" name="sort" aria-describedby="project-sort-help"><option value="updated" {% if sort == 'updated' %}selected{% endif %}>Recently updated</option><option value="newest" {% if sort == 'newest' %}selected{% endif %}>Newest added</option><option value="oldest" {% if sort == 'oldest' %}selected{% endif %}>Oldest added</option><option value="name" {% if sort == 'name' %}selected{% endif %}>Name A–Z</option><option value="type" {% if sort == 'type' %}selected{% endif %}>Project type</option></select></div>
         </form>
+        <p class="pr-sort-help" id="project-sort-help" {% if sort != 'updated' %}hidden{% endif %}>Recorded updates first. Projects without an update date follow by date added.</p>
         <div class="pr-tools" data-js-tools hidden>
           <p id="project-results" role="status" aria-live="polite" aria-atomic="true">{{ visible_projects|length }} of {{ project_count }} projects</p>
           <div class="pr-tools-actions">
@@ -86,10 +87,20 @@
             <a class="pr-cover-link" href="{{ project.url }}" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="{{ project.art_url }}" alt="" width="640" height="300" loading="lazy" /></a>
           </div>
           <div class="pr-project-body">
-            <div class="pr-project-meta"><span>{{ project_types[project.type] }}</span><span class="pr-project-date">{% if project.datePrecision != 'unknown' %}{{ project.createdAt[:7] if project.datePrecision == 'month' else project.createdAt }}{% else %}Ongoing project{% endif %}</span></div>
+            <div class="pr-project-meta"><span>{{ project_types[project.type] }}</span><span class="pr-project-date" title="{{ 'Latest update recorded for this project' if project.updatedAt else project.dateSource }}">{{ project_date_label(project) }}</span></div>
             <h3><a href="{{ project.url }}" target="_blank" rel="noopener noreferrer">{{ project.title }} <span class="pr-arrow" aria-hidden="true"></span><span class="pr-sr-only"> (opens in a new tab)</span></a></h3>
             <p class="pr-description">{{ project.description }}</p>
-            <div class="pr-project-bottom"><span class="pr-subtype">{{ project.subtype }}</span><a href="{{ project.url }}" target="_blank" rel="noopener noreferrer">Open project <span class="pr-arrow" aria-hidden="true"></span></a></div>
+            {% if (project.updatedAt and project.updateSummary) or project.device %}
+            <div class="pr-project-context">
+              {% if project.updatedAt and project.updateSummary %}
+              <details class="pr-project-detail pr-update"><summary>What changed</summary><p>{{ project.updateSummary }}</p>{% if project.updateSource %}<a class="pr-update-source" href="{{ project.updateSource }}" target="_blank" rel="noopener noreferrer">View update record <span class="pr-arrow" aria-hidden="true"></span></a>{% endif %}</details>
+              {% endif %}
+              {% if project.device and project.device.best in device_labels %}
+              {% if project.device.note %}<details class="pr-project-detail pr-device"><summary>{{ device_labels[project.device.best] }}</summary><p>{{ project.device.note }}</p></details>{% else %}<span class="pr-device-label">{{ device_labels[project.device.best] }}</span>{% endif %}
+              {% endif %}
+            </div>
+            {% endif %}
+            <div class="pr-project-bottom"><span class="pr-subtype">{{ project.subtype }}</span><a href="{{ project.url }}" target="_blank" rel="noopener noreferrer">{{ 'View source' if project.linkKind == 'source' else 'Open project' }} <span class="pr-arrow" aria-hidden="true"></span></a></div>
           </div>
         </article>
         {% endfor %}
@@ -100,7 +111,7 @@
 
     <section class="pr-about" aria-labelledby="dfe-heading">
       <div><p class="pr-eyebrow">HOW THE COLLECTION CONNECTS</p><h2 id="dfe-heading">One framework.<br />Room for different ideas.</h2></div>
-      <div><p>The Daily Flyer Engine began with Irish Today. It grew into a foundation for exploring different audiences, interfaces, and kinds of interaction. Each project has its own identity and continues to evolve.</p><p>These are projects you can try. My <a href="{{ url_for('main.home') }}#experience">professional experience</a> provides the wider context: systems reliability, troubleshooting, automation, and helping people make sense of technical problems.</p><div class="pr-about-links"><a href="https://dfe-directory.onrender.com/" target="_blank" rel="noopener noreferrer">Standalone DFE directory <span class="pr-arrow" aria-hidden="true"></span></a><a href="{{ url_for('static', filename='demos/grepper.html') }}">Try the Grepper demo <span class="pr-arrow" aria-hidden="true"></span></a></div></div>
+      <div><p>The Daily Flyer Engine began with Irish Today. It grew into a foundation for exploring different audiences, interfaces, and kinds of interaction. Each project has its own identity and continues to evolve.</p><p>These are projects you can try. My <a href="{{ url_for('main.home') }}#experience">professional experience</a> provides the wider context: systems reliability, troubleshooting, automation, and helping people make sense of technical problems.</p><div class="pr-about-links"><a href="{{ url_for('main.home') }}#workspaces">Planning &amp; client workspaces <span class="pr-arrow" aria-hidden="true"></span></a><a href="https://dfe-directory.onrender.com/" target="_blank" rel="noopener noreferrer">Standalone DFE directory <span class="pr-arrow" aria-hidden="true"></span></a><a href="{{ url_for('static', filename='demos/grepper.html') }}">Try the Grepper demo <span class="pr-arrow" aria-hidden="true"></span></a></div></div>
     </section>
     <section class="pr-contact"><div><p class="pr-eyebrow">HAVE SOMETHING IN MIND?</p><h2>Bring the rough idea.</h2><p>A tool, a workflow, a technical problem. We can start wherever you are.</p></div><a href="{{ url_for('main.home') }}#contact">Talk about your project <span class="pr-arrow" aria-hidden="true"></span></a></section>
   </main>
