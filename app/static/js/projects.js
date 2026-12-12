@@ -1,4 +1,4 @@
-import { TYPE_LABELS, selectProjects, formatAddedDate, projectLink } from './project-catalog.js';
+import { TYPE_LABELS, SORTS, selectProjects, formatProjectDate, deviceLabel, recordedDate, projectLink } from './project-catalog.js';
 
 const page = document.querySelector('.projects-page');
 const seed = document.querySelector('#projects-data');
@@ -58,7 +58,7 @@ if (page && seed) {
     return {
       query: (params.get('q') || '').slice(0, 200),
       type: Object.hasOwn(TYPE_LABELS, type) ? type : 'all',
-      sort: ['newest', 'oldest', 'name', 'type'].includes(ordering) ? ordering : 'newest',
+      sort: SORTS.includes(ordering) ? ordering : 'updated',
       favoritesOnly: params.get('saved') === '1',
       kind: type === 'games' ? (params.get('kind') || '') : '',
     };
@@ -67,7 +67,7 @@ if (page && seed) {
     const params = new URLSearchParams();
     if (state.type !== 'all') params.set('type', state.type);
     if (state.query.trim()) params.set('q', state.query.trim());
-    if (state.sort !== 'newest') params.set('sort', state.sort);
+    if (state.sort !== 'updated') params.set('sort', state.sort);
     if (state.favoritesOnly) params.set('saved', '1');
     if (state.kind && state.type === 'games') params.set('kind', state.kind);
     const queryString = params.toString();
@@ -104,7 +104,7 @@ if (page && seed) {
     coverLink.setAttribute('aria-hidden', 'true');
     const img = node('img');
     // Cover URLs come from the same-origin server, with a checked-in fallback.
-    img.src = /^\/static\/img\/projects\/[a-z0-9-]+\.svg$/.test(project.art_url || '') ? project.art_url : '/static/img/projects/dayboard.svg';
+    img.src = /^\/static\/img\/projects\/[a-z0-9-]+\.svg$/.test(project.art_url || '') ? project.art_url : '/static/img/projects/project.svg';
     img.alt = '';
     img.width = 640;
     img.height = 300;
@@ -134,8 +134,8 @@ if (page && seed) {
     cover.append(coverLink, save);
     const body = node('div', 'pr-project-body');
     const meta = node('div', 'pr-project-meta');
-    const date = node('span', 'pr-project-date', formatAddedDate(project));
-    date.title = project.dateSource || 'Date added to the collection';
+    const date = node('span', 'pr-project-date', formatProjectDate(project));
+    date.title = recordedDate(project.updatedAt) ? 'Latest update recorded for this project' : (project.dateSource || 'Date first recorded in the collection');
     meta.append(node('span', '', TYPE_LABELS[project.type]), date);
     const title = node('h3');
     const titleLink = external('', href, project.title + ' ');
@@ -152,7 +152,27 @@ if (page && seed) {
     copyButton.addEventListener('click', () => copy(`${project.title}\n${href}`));
     actions.append(external('', href, project.linkKind === 'source' ? 'View source ↗' : 'Open project ↗'), copyButton);
     bottom.append(node('span', 'pr-subtype', project.subtype), actions);
-    body.append(meta, title, description, bottom);
+    body.append(meta, title, description);
+    const context = node('div', 'pr-project-context');
+    if (recordedDate(project.updatedAt) && project.updateSummary) {
+      const update = node('details', 'pr-project-detail pr-update');
+      update.append(node('summary', '', 'What changed'), node('p', '', project.updateSummary));
+      const source = projectLink({url: project.updateSource});
+      if (source) update.append(external('pr-update-source', source, 'View update record ↗'));
+      context.append(update);
+    }
+    const device = deviceLabel(project);
+    if (device) {
+      if (project.device.note) {
+        const guidance = node('details', 'pr-project-detail pr-device');
+        guidance.append(node('summary', '', device), node('p', '', project.device.note));
+        context.append(guidance);
+      } else {
+        context.append(node('span', 'pr-device-label', device));
+      }
+    }
+    if (context.childElementCount) body.append(context);
+    body.append(bottom);
     if (project.id === 'empires') body.append(node('p', 'pr-link-note', 'Choose Empires inside the DSL game.'));
     card.append(cover, body);
     return card;
@@ -164,6 +184,7 @@ if (page && seed) {
     grid.dataset.view = view;
     search.value = state.query;
     sort.value = state.sort;
+    page.querySelector('#project-sort-help').hidden = state.sort !== 'updated';
     kind.value = state.kind;
     form.elements.type.value = state.type;
     page.querySelector('.pr-kind-field').hidden = state.type !== 'games';
@@ -231,7 +252,7 @@ if (page && seed) {
   page.querySelector('#reset-projects').addEventListener('click', event => {
     event.preventDefault();
     clearTimeout(searchTimer);
-    state = { query: '', type: 'all', sort: 'newest', favoritesOnly: false, kind: '' };
+    state = { query: '', type: 'all', sort: 'updated', favoritesOnly: false, kind: '' };
     render();
     writeUrl('push');
     search.focus();

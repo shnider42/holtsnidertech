@@ -674,15 +674,14 @@
             <div class="bos-wrap bos-hero-grid">
                 <aside class="bos-side">
                     <strong>Built from real systems work</strong>
-                    Enterprise storage, lab infrastructure, automation, reliability, troubleshooting, and technical translation — not just portfolio polish.
+                    Enterprise storage, lab infrastructure, automation, reliability, troubleshooting, and clear technical communication.
                 </aside>
 
                 <div>
-                    <span class="bos-kicker">Holtsnider Tech</span>
+                    <span class="bos-kicker">Technical problem solving + project building</span>
                     <h1>Solutions <span>Engineering</span></h1>
                     <p class="bos-lede">
-                        Practical help for messy technical problems: systems reliability, automation, troubleshooting,
-                        team advisory, and turning unclear situations into the next useful step.
+                        I help untangle technical problems, improve systems and workflows, and turn rough ideas into working projects. Pick the closest starting point below.
                     </p>
                     <div class="bos-signal-row" aria-label="Core experience areas">
                         <span class="bos-signal">Systems reliability</span>
@@ -703,7 +702,7 @@
                 <div class="bos-start-heading">
                     <h2>What are you looking for?</h2>
                     <p class="bos-section-text">
-                        Pick the closest path. This is the homepage flowchart: start with the situation, then move to the useful next step.
+                        Start with your situation, then choose a useful next step.
                     </p>
                 </div>
 
@@ -734,7 +733,8 @@
                     </a>
                 </div>
                 <div class="bos-project-bridge">
-                    <p>Prefer to see what I've built?</p>
+                    <p>Put the tools to work.</p>
+                    <a href="#workspaces" data-workspace-link>Workspaces &amp; project support <span aria-hidden="true">→</span></a>
                     <a href="/projects">Explore the projects <span aria-hidden="true">→</span></a>
                 </div>
             </div>
@@ -742,6 +742,49 @@
     </section>
 
     <div class="bos-wrap">
+        <section class="bos-section bos-workspaces" id="workspaces" aria-labelledby="workspaces-heading">
+            <div class="bos-section-heading">
+                <div>
+                    <span class="bos-section-label">Projects &amp; client work</span>
+                    <h2 id="workspaces-heading">Make work easier to follow.</h2>
+                </div>
+                <p class="bos-section-text">Scattered tasks, missed follow-ups, or client information in too many places? We can map the workflow, try a useful first change, and improve it with the people using it.</p>
+            </div>
+
+            <ol class="bos-workflow-steps" aria-label="How we can work together">
+                <li><strong>Understand the work</strong><span>People, tools, bottlenecks, and what better would look like.</span></li>
+                <li><strong>Build a useful first version</strong><span>A focused board, small tool, or automation to try.</span></li>
+                <li><strong>Review and improve</strong><span>Use feedback and progress to choose the next change.</span></li>
+            </ol>
+
+            <div class="bos-workspace-grid">
+                {% for project in featured_projects|default([]) if project.id in ['dayboard', 'mayhem-managed'] %}
+                <article class="bos-workspace-card" data-workspace="{{ project.id }}">
+                    {% if project.id == 'dayboard' %}
+                    <span class="bos-card-label">Tasks &amp; personal projects</span>
+                    <h3>{{ project.title }}</h3>
+                    <p>Give tasks, priorities, and recurring work a clear place. Use a browser board or sign in to keep your private work available across devices.</p>
+                    <p class="bos-workspace-fit"><strong>Useful when:</strong> your next steps are scattered across notes, reminders, and your head.</p>
+                    {% else %}
+                    <span class="bos-card-label">Client &amp; campaign context</span>
+                    <h3>{{ project.title }}</h3>
+                    <p>Keep project tasks, campaigns, calendars, notes, and persona evidence together. Explore a fictional client workspace and practice bringing in source material.</p>
+                    <p class="bos-workspace-fit"><strong>Useful when:</strong> you need to connect the work with the client context behind it.</p>
+                    {% endif %}
+                    <a class="bos-workspace-open" href="{{ project.url }}" target="_blank" rel="noopener noreferrer">Open {{ project.title }} <span aria-hidden="true">↗</span></a>
+                </article>
+                {% endfor %}
+            </div>
+
+            <div class="bos-workspace-next">
+                <div>
+                    <p><strong>Already have a workspace?</strong> Open the app above and sign in there. Each app keeps its own workspace.</p>
+                    <p>These tools are part of DFE, the collection of applications I build. Holtsnider Tech is where we work out how they—or a custom solution—fit your situation.</p>
+                </div>
+                <a class="bos-btn" href="#opportunity" data-workflow-discussion>Talk through my workflow</a>
+            </div>
+        </section>
+
         <div class="bos-operating-line" aria-label="Operating principle">
             <strong>Operating principle</strong>
             <p>Fewer buzzwords. Clearer tradeoffs. Practical next steps. Start with the actual situation, then choose the smallest useful move.</p>
@@ -879,14 +922,14 @@
             <div class="bos-section-heading">
                 <h2>Selected projects</h2>
                 <p class="bos-section-text">
-                    Different audiences, different problems. These examples show how I turn an idea into something people can explore and use.
+                    Planning work, keeping client context together, organizing evidence, and publishing useful information. Open a project to see how the approach works in practice.
                 </p>
             </div>
 
             <div class="bos-work-grid bos-selected-work-grid">
                 {% for project in featured_projects|default([]) %}
                 <a class="bos-work-card bos-selected-project" data-project="{{ project.id }}" href="{{ project.url }}" target="_blank" rel="noopener noreferrer">
-                    <img class="bos-project-art" src="{{ project.art_url }}" alt="" width="720" height="420" loading="lazy" decoding="async" />
+                    <img class="bos-project-art" src="{{ project.art_url }}" alt="" width="640" height="300" loading="lazy" decoding="async" />
                     <div class="bos-selected-project-copy">
                         <span class="bos-card-label">{{ project.focus or project.type }}</span>
                         <h3>{{ project.title }}</h3>

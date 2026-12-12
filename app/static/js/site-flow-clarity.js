@@ -193,7 +193,7 @@ document.addEventListener("DOMContentLoaded", () => {
         setText("#work .bos-section-heading h2", "Selected projects");
         setText(
             "#work .bos-section-heading .bos-section-text",
-            "Different audiences, different problems. These examples show how I turn an idea into something people can explore and use."
+            "Planning work, keeping client context together, organizing evidence, and publishing useful information. Open a project to see how the approach works in practice."
         );
 
         // Project descriptions come from the shared catalogue rendered by Flask.
@@ -613,6 +613,33 @@ document.addEventListener("DOMContentLoaded", () => {
             openExperienceBrowse();
         }, { capture: true });
     }
+
+    qsa("[data-workflow-discussion]").forEach((link) => {
+        link.addEventListener("click", (event) => {
+            event.preventDefault();
+            const revealDiscussion = () => {
+                smoothScrollTo("#guided-flow");
+                const heading = qs("#guided-flow .bos-guided-flow-head h3");
+                if (heading) {
+                    heading.tabIndex = -1;
+                    heading.focus({ preventScroll: true });
+                }
+            };
+            const panel = qs("#guided-flow");
+            // Returning from the workspace section must not replace a draft
+            // already being edited in this same contact path.
+            if (panel?.classList.contains("is-active")
+                && panel.dataset.activeFlow === "opportunity"
+                && panel.dataset.activeContext === "improve-existing") {
+                revealDiscussion();
+                return;
+            }
+            resetActiveGuidedFlow();
+            startCard(".bos-choice-opportunity")?.click();
+            qs('#guided-flow [data-context-id="improve-existing"]')?.click();
+            window.requestAnimationFrame(revealDiscussion);
+        });
+    });
 
     [".bos-choice-solve", ".bos-choice-opportunity", ".bos-choice-not-sure"].forEach((selector) => {
         startCard(selector)?.addEventListener("click", hideBrowseSections, { capture: true });

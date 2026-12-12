@@ -35,6 +35,16 @@ The homepage reinforces that with:
 
 This language should stay understandable to a cold visitor. Internal terms such as *Solutions Engineering* or *Opportunity Engineering* can still describe the work, but they should not be required vocabulary for navigating the site.
 
+## Workspaces and the DFE connection
+
+HoltsniderTech explains the problem, the available tools, and the next step for working with Chris. DFE hosts the applications themselves. The homepage introduces Dayboard for organizing tasks and priorities, and Mayhem Managed for keeping client work, campaigns, notes, and source context together. The workspace section links to those existing applications and into the established project-discussion flow.
+
+These links do not create a HoltsniderTech account or join application data. Visitors open the chosen application, explore its example, or use its own sign-in. Dayboard's current public release supports browser-local guest boards and optional private account sync; shared team-board transport remains disabled. Mayhem Managed retains its own client workspace and permissions.
+
+The full `/projects` collection reads DFE's canonical catalog. It retains release summaries and device guidance, offers Recently updated sorting, and uses bundled project artwork. The homepage selects Dayboard, Mayhem Managed, Infierno Liberado, and Irish Today to show task organization, client context, evidence handling, and recurring publishing. The wider catalog retains the games and other experiments.
+
+See `docs/PROJECT_CATALOG.md` for the pinned catalog/artwork refresh process and fallback behavior.
+
 ## Tech stack
 
 - Python 3.12 on Render
@@ -152,6 +162,8 @@ The Playwright/Chromium checks exercise the customer-facing behavior itself:
 - Experience opens the browse path without an intake questionnaire
 - role/project, public-project, and LinkedIn exits remain available
 - the public project cards and destinations stay aligned with the homepage
+- workspace links open the existing applications and the workflow discussion enters the existing editable contact flow
+- catalog update dates, source links, device guidance, sorting, and saved-project state survive filtering and reloads
 - Solve can email immediately or carry optional context into the draft email
 - Build/Improve does not send `Your Passage` to the stale `mypassages.net` destination
 - Discovery skips the redundant one-option intermediary

@@ -138,18 +138,18 @@ def test_unknown_dates_and_new_artwork_keys_are_allowed(projects):
 
 def test_source_only_record_refreshes_and_featured_link_uses_its_source(projects, deferred_threads):
     remote = deepcopy(projects)
-    source_record = next(project for project in remote if project["id"] == "gridiron")
+    source_record = next(project for project in remote if project["id"] == "dayboard")
     source_record.update(url=None, linkKind="source")
     cache = catalog._CatalogCache(loader=lambda: remote, clock=lambda: 0)
     cache.get_projects()
     deferred_threads.pop()()
 
     refreshed = cache.get_projects()
-    normalized = next(project for project in refreshed if project["id"] == "gridiron")
+    normalized = next(project for project in refreshed if project["id"] == "dayboard")
     assert len(refreshed) == len(remote)
     assert normalized["url"] == source_record["sourceUrl"]
     assert normalized["linkKind"] == "source"
-    featured = next(project for project in catalog.get_featured_projects(refreshed) if project["id"] == "gridiron")
+    featured = next(project for project in catalog.get_featured_projects(refreshed) if project["id"] == "dayboard")
     assert featured["url"] == source_record["sourceUrl"]
     assert featured["linkKind"] == "source"
 
@@ -223,19 +223,22 @@ def test_callers_cannot_mutate_cached_records_or_nested_lists(projects, deferred
 def test_featured_context_keeps_canonical_metadata_and_does_not_change_catalog(projects):
     before = deepcopy(projects)
     featured = catalog.get_featured_projects(projects)
-    assert [project["id"] for project in featured] == ["irish-today", "infierno", "gridiron", "further-in"]
+    expected = ["dayboard", "mayhem-managed", "infierno", "irish-today"]
+    assert [project["id"] for project in featured] == [project_id for project_id in expected if any(p["id"] == project_id for p in projects)]
     by_id = {project["id"]: project for project in projects}
     for project in featured:
         assert project["focus"] and project["context"]
         assert {key: value for key, value in project.items() if key not in {"focus", "context"}} == by_id[project["id"]]
     featured[0]["tags"].append("Caller tag")
     assert projects == before
-    assert catalog.get_featured_projects([projects[0]]) == []
+    assert catalog.get_featured_projects([project for project in projects if project["id"] not in expected]) == []
 
 
 def test_public_api_uses_the_shared_cache(projects, deferred_threads, monkeypatch):
     cache = catalog._CatalogCache(loader=lambda: projects, clock=lambda: 0)
     monkeypatch.setattr(catalog, "_catalog", cache)
     assert catalog.get_projects() == projects
-    assert len(catalog.get_featured_projects()) == 4
+    assert {project["id"] for project in catalog.get_featured_projects()} == {
+        project["id"] for project in projects if project["id"] in {"dayboard", "mayhem-managed", "infierno", "irish-today"}
+    }
     assert len(deferred_threads) == 1
