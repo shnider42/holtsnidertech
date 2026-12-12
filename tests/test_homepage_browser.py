@@ -242,14 +242,22 @@ def test_selected_covers_keep_native_dimensions(page, width):
     start_card(page, "bos-choice-experience").click()
     for image in page.locator("#work .bos-project-art").all():
         image.scroll_into_view_if_needed()
-        dimensions = image.evaluate("""img => ({
-            ratio: img.clientWidth / img.clientHeight,
-            fit: getComputedStyle(img).objectFit,
-            naturalWidth: img.naturalWidth,
-            naturalHeight: img.naturalHeight
-        })""")
+        dimensions = image.evaluate("""img => {
+            // CSS aspect-ratio sizes the border box here (the site uses
+            // box-sizing: border-box). clientHeight excludes the bottom border
+            // and rounds to an integer, so it cannot measure that same ratio.
+            const box = img.getBoundingClientRect();
+            return {
+                width: box.width,
+                height: box.height,
+                fit: getComputedStyle(img).objectFit,
+                naturalWidth: img.naturalWidth,
+                naturalHeight: img.naturalHeight
+            };
+        }""")
         assert dimensions["naturalWidth"] > 0
-        assert abs(dimensions["ratio"] - 640 / 300) < .02
+        # Preserve fractional layout measurements; allow only subpixel rounding.
+        assert abs(dimensions["height"] - dimensions["width"] * 300 / 640) < .1
         assert dimensions["fit"] == "contain"
 
 
