@@ -114,6 +114,26 @@ def test_legacy_sort_links_keep_their_original_meaning(mixed_dates, monkeypatch)
     assert '<option value="newest" selected>' in html
 
 
+def test_search_finds_a_term_present_only_in_update_notes(sample, monkeypatch):
+    changed = deepcopy(sample)
+    changed.update(id="updated-project", updatedAt="2026-12-12",
+                   updateSummary="Zephyrdelta imports now preserve task due dates.")
+    projects = [sample, changed]
+    monkeypatch.setattr(routes, "get_projects", lambda: deepcopy(projects))
+    with create_app().test_client() as client:
+        html = client.get("/projects?q=zephyrdelta").get_data(as_text=True)
+    server_ids = re.findall(r'<article class="pr-project" data-project="([^"]+)"', html)
+    assert server_ids == ["updated-project"]
+    result = subprocess.run([
+        "node", "--input-type=module", "-e",
+        "import fs from 'node:fs'; "
+        "import {selectProjects} from './app/static/js/project-catalog.js'; "
+        "const projects=JSON.parse(fs.readFileSync(0,'utf8')); "
+        "console.log(JSON.stringify(selectProjects(projects,{query:'zephyrdelta'}).map(p=>p.id)));",
+    ], input=json.dumps(projects), text=True, capture_output=True, cwd=ROOT, check=True)
+    assert json.loads(result.stdout) == server_ids
+
+
 def test_server_rendered_update_and_device_notes_remain_usable_without_scripts(sample, monkeypatch):
     sample.update(
         updatedAt="2026-12-12", updateSummary="Shared boards with project permissions.",

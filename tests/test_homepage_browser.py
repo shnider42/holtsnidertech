@@ -210,6 +210,32 @@ def test_workflow_discussion_uses_existing_contact_path_and_keeps_edited_draft(p
     assert payload["body"] == [message.input_value()]
 
 
+@pytest.mark.parametrize("path,option", [
+    ("bos-choice-solve", "Something just happened"),
+    ("bos-choice-not-sure", None),
+    ("bos-choice-opportunity", "Build something new"),
+])
+def test_workspace_discussion_retains_drafts_from_other_contact_paths(page, path, option):
+    start_card(page, path).click()
+    if option:
+        page.get_by_role("button", name=option, exact=False).click()
+    detail = page.locator("#guided-flow.is-active[data-active-context]")
+    message = detail.get_by_label("Your message", exact=True)
+    expect(message).to_be_visible()
+    previous_path = [detail.get_attribute("data-active-flow"), detail.get_attribute("data-active-context")]
+    message.fill("Keep this context: the issue started after our last update.")
+    detail.get_by_label("Subject", exact=True).fill("An existing discussion")
+
+    page.get_by_role("link", name="Talk through my workflow", exact=True).click()
+    expect(message).to_have_value("Keep this context: the issue started after our last update.")
+    expect(detail.get_by_label("Subject", exact=True)).to_have_value("An existing discussion")
+    assert [detail.get_attribute("data-active-flow"), detail.get_attribute("data-active-context")] == previous_path
+    expect(detail.locator(".bos-guided-flow-head h3")).to_be_focused()
+    payload = parse_qs(urlparse(detail.get_by_role("link", name="Open email app").get_attribute("href")).query)
+    assert payload["subject"] == ["An existing discussion"]
+    assert payload["body"] == [message.input_value()]
+
+
 @pytest.mark.parametrize("width", [390, 1440])
 def test_selected_covers_keep_native_dimensions(page, width):
     page.set_viewport_size({"width": width, "height": 1000})

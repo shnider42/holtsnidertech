@@ -626,11 +626,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
             };
             const panel = qs("#guided-flow");
-            // Returning from the workspace section must not replace a draft
-            // already being edited in this same contact path.
+            // This shortcut is another way to contact Chris, not a request to
+            // discard an existing message from any of the guided paths.
             if (panel?.classList.contains("is-active")
-                && panel.dataset.activeFlow === "opportunity"
-                && panel.dataset.activeContext === "improve-existing") {
+                && qs(".bos-message-draft", panel)) {
                 revealDiscussion();
                 return;
             }

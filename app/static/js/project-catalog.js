@@ -13,7 +13,7 @@ export function selectProjects(projects, {query='',type='all',sort='updated',fav
     if(type!=='all' && p.type!==type) return false;
     if(kind && p.subtype!==kind) return false;
     if(favoritesOnly && !favorites.has(p.id)) return false;
-    const searchable=normalize([p.title,p.subtitle,p.description,p.id,p.type,TYPE_LABELS[p.type],p.subtype,p.url,...(p.aliases??[]),...(p.tags??[])].join(' '));
+    const searchable=normalize([p.title,p.subtitle,p.description,p.updateSummary,p.id,p.type,TYPE_LABELS[p.type],p.subtype,p.url,...(p.aliases??[]),...(p.tags??[])].join(' '));
     return tokens.every(token=>searchable.includes(token));
   });
   const compare=(a,b)=>a < b ? -1 : a > b ? 1 : 0;

@@ -68,7 +68,7 @@ def projects():
             continue
         searchable = _search_text(" ".join([
             *(str(project.get(key, "")) for key in
-              ("title", "subtitle", "description", "id", "type", "subtype", "url")),
+              ("title", "subtitle", "description", "updateSummary", "id", "type", "subtype", "url")),
             PROJECT_TYPES[project["type"]], *project.get("aliases", []), *project.get("tags", []),
         ]))
         if all(token in searchable for token in tokens):
