@@ -10,7 +10,7 @@ from app import routes
 from app.project_catalog import FALLBACK_PATH
 
 
-FEATURED_PROJECT_IDS = ["irish-today", "infierno", "gridiron", "further-in"]
+FEATURED_PROJECT_IDS = ["dayboard", "mayhem-managed", "infierno", "irish-today"]
 
 
 @pytest.fixture(autouse=True)
@@ -136,7 +136,10 @@ def test_projects_page_renders_the_complete_collection_without_javascript(catalo
         project = by_id[card["id"]]
         assert project["title"] in card["text"]
         assert project["description"] in card["text"]
-        assert set(card["links"]) == {project["url"]}
+        expected_links = {project["url"]}
+        if project.get("updateSummary") and project.get("updateSource"):
+            expected_links.add(project["updateSource"])
+        assert set(card["links"]) == expected_links
         assert card["images"]
     assert 'rel="canonical" href="https://holtsnidertech.com/projects"' in response.get_data(as_text=True)
     assert document.elements["project-search"]["name"] == "q"
@@ -171,7 +174,7 @@ def test_unbundled_featured_art_uses_the_same_local_cover_on_both_pages(catalogu
         directory = ProjectDocument(client.get("/projects"))
         payload = client.get("/api/projects").get_json()
     canonical = next(item for item in payload["projects"] if item["id"] == "irish-today")
-    assert canonical["art_url"] == "/static/img/projects/dayboard.svg"
+    assert canonical["art_url"] == "/static/img/projects/project.svg"
     for document in (home, directory):
         card = next(card for card in document.cards if card["id"] == "irish-today")
         assert card["images"] == [canonical["art_url"]]
@@ -200,12 +203,16 @@ def test_search_finds_aliases_and_normalizes_accents_without_javascript(query, e
     assert document.elements["project-search"]["value"] == query
 
 
-def test_game_kind_and_query_filters_work_together_without_javascript():
+def test_game_kind_and_query_filters_work_together_without_javascript(catalogue):
     app = make_test_app()
     with app.test_client() as client:
         response = client.get("/projects", query_string={"type": "games", "kind": "Sports", "q": "Pocket"})
     document = ProjectDocument(response)
-    assert {card["id"] for card in document.cards} == {"gridiron", "hockey", "soccer"}
+    expected = {project["id"] for project in catalogue
+                if project["type"] == "games" and project.get("subtype") == "Sports"
+                and "pocket" in project["title"].lower()}
+    assert {"gridiron", "hockey", "soccer"}.issubset(expected)
+    assert {card["id"] for card in document.cards} == expected
 
 
 @pytest.mark.parametrize("sort", ["newest", "oldest", "name"])

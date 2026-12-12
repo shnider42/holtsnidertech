@@ -15,7 +15,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 ARTIFACT_DIR = REPO_ROOT / "artifacts"
 TEST_PORT = 5010
 BASE_URL = f"http://127.0.0.1:{TEST_PORT}"
-FEATURED_PROJECT_IDS = ["irish-today", "infierno", "gridiron", "further-in"]
+FEATURED_PROJECT_IDS = ["dayboard", "mayhem-managed", "infierno", "irish-today"]
 
 
 def canonical_projects(page):
@@ -166,6 +166,99 @@ def test_mobile_customer_actions_stay_visible(page):
     assert contact.get_by_role("button", name="Copy chris@holtsnidertech.com").is_visible()
     assert contact.get_by_role("link", name="Back to starting points").is_visible()
     capture(page, "mobile-contact-actions.png")
+
+
+@pytest.mark.parametrize("width,height,theme", [(1440, 1000, "dark"), (390, 844, "dark"), (390, 844, "light")])
+def test_workspace_entry_explains_existing_tools_and_reflows(page, width, height, theme):
+    page.set_viewport_size({"width": width, "height": height})
+    page.evaluate("theme => localStorage.setItem('holtsnider-theme', theme)", theme)
+    page.reload(wait_until="networkidle")
+    page.locator("[data-workspace-link]").click()
+    expect(page).to_have_url(re.compile(r"/#workspaces$"))
+    section = page.get_by_role("region", name="Make work easier to follow.")
+    expect(section).to_be_visible()
+    expect(section.locator(".bos-workspace-card")).to_have_count(2)
+    expect(section.get_by_role("list", name="How we can work together").locator("li")).to_have_count(3)
+    by_id = {project["id"]: project for project in canonical_projects(page)}
+    for project_id in ("dayboard", "mayhem-managed"):
+        card = section.locator(f'[data-workspace="{project_id}"]')
+        link = card.get_by_role("link", name=f'Open {by_id[project_id]["title"]}')
+        expect(link).to_have_attribute("href", by_id[project_id]["url"])
+        expect(link).to_have_attribute("target", "_blank")
+        assert {"noopener", "noreferrer"}.issubset(set(link.get_attribute("rel").split()))
+        assert card.evaluate("node => node.scrollWidth <= node.clientWidth + 1")
+    expect(section).to_contain_text("Open the app above and sign in there")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    section.locator(".bos-section-heading").scroll_into_view_if_needed()
+    capture(page, f"workspaces-{width}-{theme}.png")
+
+
+def test_workflow_discussion_uses_existing_contact_path_and_keeps_edited_draft(page):
+    action = page.get_by_role("link", name="Talk through my workflow", exact=True)
+    action.click()
+    detail = page.locator('#guided-flow.is-active[data-active-flow="opportunity"][data-active-context="improve-existing"]')
+    expect(detail).to_be_visible()
+    expect(detail.locator(".bos-guided-flow-head h3")).to_be_focused()
+    message = detail.get_by_label("Your message", exact=True)
+    message.fill("Our client updates get lost between email and the task board. Let's start there.")
+    detail.get_by_label("Subject", exact=True).fill("My client workflow")
+    action.click()
+    expect(message).to_have_value("Our client updates get lost between email and the task board. Let's start there.")
+    expect(detail.get_by_label("Subject", exact=True)).to_have_value("My client workflow")
+    payload = parse_qs(urlparse(detail.get_by_role("link", name="Open email app").get_attribute("href")).query)
+    assert payload["subject"] == ["My client workflow"]
+    assert payload["body"] == [message.input_value()]
+
+
+@pytest.mark.parametrize("path,option", [
+    ("bos-choice-solve", "Something just happened"),
+    ("bos-choice-not-sure", None),
+    ("bos-choice-opportunity", "Build something new"),
+])
+def test_workspace_discussion_retains_drafts_from_other_contact_paths(page, path, option):
+    start_card(page, path).click()
+    if option:
+        page.get_by_role("button", name=option, exact=False).click()
+    detail = page.locator("#guided-flow.is-active[data-active-context]")
+    message = detail.get_by_label("Your message", exact=True)
+    expect(message).to_be_visible()
+    previous_path = [detail.get_attribute("data-active-flow"), detail.get_attribute("data-active-context")]
+    message.fill("Keep this context: the issue started after our last update.")
+    detail.get_by_label("Subject", exact=True).fill("An existing discussion")
+
+    page.get_by_role("link", name="Talk through my workflow", exact=True).click()
+    expect(message).to_have_value("Keep this context: the issue started after our last update.")
+    expect(detail.get_by_label("Subject", exact=True)).to_have_value("An existing discussion")
+    assert [detail.get_attribute("data-active-flow"), detail.get_attribute("data-active-context")] == previous_path
+    expect(detail.locator(".bos-guided-flow-head h3")).to_be_focused()
+    payload = parse_qs(urlparse(detail.get_by_role("link", name="Open email app").get_attribute("href")).query)
+    assert payload["subject"] == ["An existing discussion"]
+    assert payload["body"] == [message.input_value()]
+
+
+@pytest.mark.parametrize("width", [390, 1440])
+def test_selected_covers_keep_native_dimensions(page, width):
+    page.set_viewport_size({"width": width, "height": 1000})
+    start_card(page, "bos-choice-experience").click()
+    for image in page.locator("#work .bos-project-art").all():
+        image.scroll_into_view_if_needed()
+        dimensions = image.evaluate("""img => {
+            // CSS aspect-ratio sizes the border box here (the site uses
+            // box-sizing: border-box). clientHeight excludes the bottom border
+            // and rounds to an integer, so it cannot measure that same ratio.
+            const box = img.getBoundingClientRect();
+            return {
+                width: box.width,
+                height: box.height,
+                fit: getComputedStyle(img).objectFit,
+                naturalWidth: img.naturalWidth,
+                naturalHeight: img.naturalHeight
+            };
+        }""")
+        assert dimensions["naturalWidth"] > 0
+        # Preserve fractional layout measurements; allow only subpixel rounding.
+        assert abs(dimensions["height"] - dimensions["width"] * 300 / 640) < .1
+        assert dimensions["fit"] == "contain"
 
 
 def test_warm_light_theme_keeps_core_content_visible(page):

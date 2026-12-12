@@ -18,7 +18,7 @@ def open_examples(page, context="new-build"):
     page.get_by_role("button", name=label, exact=False).click()
     grid = page.locator("#guided-flow .bos-flow-example-grid")
     expect(grid.locator(".bos-flow-example-card")).to_have_count(len(FEATURED_PROJECT_IDS))
-    expect(grid.locator('[data-project="further-in"]')).to_have_count(1)
+    expect(grid.locator('[data-project="mayhem-managed"]')).to_have_count(1)
     return grid
 
 

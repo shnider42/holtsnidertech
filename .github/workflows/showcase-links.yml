@@ -5,6 +5,8 @@ on:
     branches: [staging, master]
     paths:
       - app/static/js/boston-visible-work-cards.js
+      - app/templates/style_variants/boston_practical.html
+      - app/static/js/site-flow-clarity.js
       - app/static/data/dfe-projects.json
       - app/project_catalog.py
       - .github/workflows/showcase-links.yml
@@ -35,10 +37,10 @@ jobs:
           # Hosts are confirmed Render services. URLs come from the actual cards,
           # not a separately maintained URL list. No credentials or app mutations.
           targets = {
+              "dayboard": ("dfe-dayboard.onrender.com", ["dayboard"]),
+              "mayhem-managed": ("dfe-mayhemmanaged.onrender.com", ["mayhem"]),
               "irish-today": ("daily-flyer.onrender.com", ["irish", "today"]),
               "infierno": ("hllv-bug-track.onrender.com", ["infierno", "liberado"]),
-              "gridiron": ("dfe-pocket-gridiron.onrender.com", ["gridiron"]),
-              "further-in": ("dfe-further-in.onrender.com", ["further in"]),
           }
           entries = json.loads(Path("app/static/data/dfe-projects.json").read_text())
           urls = {entry["id"]: entry.get("url") or entry.get("sourceUrl") for entry in entries}

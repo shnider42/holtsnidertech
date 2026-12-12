@@ -31,14 +31,14 @@ _TYPES = {"games", "catch-up", "tools", "stories"}
 _LOG = logging.getLogger(__name__)
 
 _FEATURED = (
-    ("irish-today", "Information publishing",
-     "A recurring publication brings sources, changing content, and a readable daily experience together."),
+    ("dayboard", "Task organization",
+     "Turn a list of things to do into projects, clear priorities, and a useful plan for today."),
+    ("mayhem-managed", "Client context",
+     "Bring a client’s campaigns, project tasks, notes, and supporting sources into one working view."),
     ("infierno", "Evidence and source handling",
-     "Reports and supporting evidence become a collection that people can search and understand."),
-    ("gridiron", "Usability and iteration",
-     "Play selection, touch controls, and on-field feedback make complex interactions easier to follow."),
-    ("further-in", "Atmosphere and pacing",
-     "Environmental cues, sound, and pacing shape an experience without explaining every step."),
+     "Turn scattered reports into searchable issue histories with the evidence and updates alongside them."),
+    ("irish-today", "Recurring publishing",
+     "Bring changing sources into a readable daily edition with a consistent structure and its own identity."),
 )
 
 
@@ -86,6 +86,47 @@ def _strings(value, field, max_items, max_length):
     if not isinstance(value, list) or len(value) > max_items:
         raise CatalogValidationError(f"Invalid {field}.")
     return [_text(item, field, max_length) for item in value]
+
+
+def _optional_metadata(entry):
+    """Keep useful newer metadata without breaking older catalog consumers.
+
+    Identity, destinations, and the original catalog shape remain strict. An
+    optional update note or device hint can be absent or malformed upstream;
+    omit that field rather than freezing every otherwise valid project.
+    """
+    metadata = {}
+    updated = entry.get("updatedAt")
+    if isinstance(updated, str) and len(updated) == 10:
+        try:
+            if date.fromisoformat(updated).isoformat() == updated:
+                metadata["updatedAt"] = updated
+        except ValueError:
+            pass
+    for field, limit in (("updateSummary", 1000),):
+        try:
+            value = _text(entry.get(field), field, limit, optional=True)
+        except CatalogValidationError:
+            continue
+        if value:
+            metadata[field] = value
+    try:
+        source = _optional_url(entry.get("updateSource"), "updateSource")
+    except CatalogValidationError:
+        source = None
+    if source:
+        metadata["updateSource"] = source
+    device = entry.get("device")
+    if (isinstance(device, dict) and isinstance(device.get("best"), str)
+            and device["best"] in {"desktop", "mobile", "both"}):
+        metadata["device"] = {"best": device["best"]}
+        try:
+            note = _text(device.get("note", ""), "device.note", 600, optional=True)
+        except CatalogValidationError:
+            note = ""
+        if note:
+            metadata["device"]["note"] = note
+    return metadata
 
 
 def validate_projects(document):
@@ -140,6 +181,7 @@ def validate_projects(document):
             "datePrecision": precision,
             "dateSource": _text(entry.get("dateSource", ""), "dateSource", 600, optional=True),
             "aliases": _strings(entry.get("aliases", []), "aliases", 32, 160),
+            **_optional_metadata(entry),
         })
     return projects
 

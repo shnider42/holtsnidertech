@@ -72,9 +72,18 @@ Open and verify:
 - Engineering background reads as proof, not a keyword dump.
 - The systems/technology strip moves only when the visitor scrolls, drags, or uses keyboard controls.
 - `See public projects` scrolls to the public work section.
-- Irish Today, Grepper, LoudSource, and Your Passage point to the intended destinations.
+- Dayboard, Mayhem Managed, Infierno Liberado, Irish Today, and the retained Grepper demo point to the intended destinations.
 - `See professional work` continues naturally into the non-public experience section.
 - LinkedIn opens correctly in a new tab.
+
+### Workspaces and project collection
+
+- The workspace choices explain Dayboard's task-planning role and Mayhem Managed's client-work role.
+- Application links open the existing product sites and make it clear that sign-in happens there.
+- The workflow discussion action reaches the existing editable contact draft.
+- Public copy describes enabled private-account sync without advertising disabled team-board sharing or automatic cross-application data sync.
+- The project collection defaults to Recently updated, distinguishes Added dates from Updates, and keeps useful search/filter URLs and saved-project state.
+- Project covers are complete at phone and desktop widths; an unknown artwork key uses the neutral fallback.
 
 ### Not Sure Yet
 

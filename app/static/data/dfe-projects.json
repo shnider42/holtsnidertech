@@ -1,5 +1,83 @@
 [
   {
+    "id": "moneyboard",
+    "title": "Budgetboard",
+    "subtitle": "Your money field guide",
+    "description": "Plan bills, payday cash flow and savings goals, then practice money decisions with short lessons and habit XP. Switch between Simple, Moderate and Expert; explore a fictional 23-year-old’s budget or sign in to keep your own.",
+    "type": "tools",
+    "subtype": "Money & budgeting",
+    "tags": [
+      "Money",
+      "Budgeting",
+      "Learning",
+      "Payday",
+      "Savings",
+      "Decision practice",
+      "Simple Moderate Expert",
+      "Sign-in",
+      "Fictional example",
+      "Manual entry"
+    ],
+    "art": "moneyboard",
+    "url": "https://dfe-budgetboard.onrender.com/",
+    "linkKind": "app",
+    "sourceUrl": "https://github.com/shnider42/daily_flyer/tree/feat/moneyboard/apps/moneyboard",
+    "createdAt": "2026-12-11",
+    "datePrecision": "day",
+    "dateSource": "First Moneyboard implementation in its DFE project thread on December 11, 2026; America/New_York calendar date.",
+    "aliases": [
+      "Budget Board",
+      "Moneyboard",
+      "Money Board",
+      "https://dfe-moneyboard.onrender.com/",
+      "DFE budget",
+      "Budget dashboard",
+      "Money learning"
+    ],
+    "device": {
+      "best": "both",
+      "note": "Review bills and practice short decisions on a phone; a keyboard and larger screen help when entering a full budget."
+    }
+  },
+  {
+    "id": "pocket-boxing",
+    "title": "Pocket Boxing",
+    "subtitle": "Find your range. Pick your moment.",
+    "description": "Work the ring with jabs, crosses, hooks and body shots. Face four fictional opponents in quick bouts or a saved four-fight ladder, train at your own pace, or box a friend on the same keyboard.",
+    "type": "games",
+    "subtype": "Sports",
+    "tags": [
+      "Boxing",
+      "2D",
+      "Top-down",
+      "Solo",
+      "Local versus",
+      "Arcade",
+      "Training",
+      "Touch",
+      "Keyboard"
+    ],
+    "art": "pocket-boxing",
+    "url": "https://dfe-pocket-boxing.onrender.com/",
+    "linkKind": "app",
+    "sourceUrl": "https://github.com/shnider42/daily_flyer/tree/feat/pocket-boxing/games/pocket-boxing",
+    "createdAt": "2026-12-11",
+    "datePrecision": "day",
+    "dateSource": "First Pocket Boxing build in its DFE project thread; America/New_York calendar date.",
+    "aliases": [
+      "Pocket Sports Boxing",
+      "DFE Boxing",
+      "Boxing"
+    ],
+    "updatedAt": "2026-12-11",
+    "updateSummary": "First playable release: four opponents, three difficulties, a saved four-fight ladder, unlimited training and local keyboard versus, with arcade knockdowns, scorecards and customizable touch controls.",
+    "updateSource": "https://github.com/shnider42/daily_flyer/commit/765895575c3658b16491c3d73e60ec416b7b02ef",
+    "device": {
+      "best": "mobile",
+      "note": "Use the movement stick and punch diamond on a phone, with a tap guard and adjustable touch controls. Desktop supports remappable keys and two players on one keyboard."
+    }
+  },
+  {
     "id": "dsl",
     "title": "DSL",
     "subtitle": "Double Secret Probation Squad Leader",
@@ -24,7 +102,11 @@
       "Double Secret Probation Squad Leader",
       "Squad Leader",
       "SL Jake"
-    ]
+    ],
+    "device": {
+      "best": "desktop",
+      "note": "A larger map and mouse make unit selection, orders and battle planning easier."
+    }
   },
   {
     "id": "gridiron",
@@ -49,7 +131,14 @@
       "PGI",
       "Pocket Gridiron",
       "NFL"
-    ]
+    ],
+    "updatedAt": "2026-11-30",
+    "updateSummary": "Transparent mobile controls now have saved opacity, size, position and dead-zone sliders, with a live preview and visibility presets.",
+    "updateSource": "https://github.com/shnider42/daily_flyer/commit/6c339b0ee99044acf464128d0730c85262b5cce6",
+    "device": {
+      "best": "mobile",
+      "note": "Built around thumb controls and quick play calls; keyboard play is available too."
+    }
   },
   {
     "id": "infierno",
@@ -75,7 +164,14 @@
       "HLLV",
       "Bug Tracker",
       "Hell Let Loose Vietnam"
-    ]
+    ],
+    "updatedAt": "2026-12-11",
+    "updateSummary": "Hotfix 2.0.1 reviewed across 158 issue dossiers, 83 content topics, 36 Catch Up briefings and 12 release summaries; planned 2.0.2 changes remain separate.",
+    "updateSource": "https://github.com/shnider42/daily_flyer/commit/c7469a18032223e970be7dc0c0b7909f024f9fd0",
+    "device": {
+      "best": "both",
+      "note": "Read briefings on a phone; use a larger screen to compare issues and evidence."
+    }
   },
   {
     "id": "further-in",
@@ -98,7 +194,14 @@
     "dateSource": "First documented build in the Further In project thread; first Render service followed 5 Nov.",
     "aliases": [
       "Backrooms"
-    ]
+    ],
+    "updatedAt": "2026-11-30",
+    "updateSummary": "Reduced desktop rendering load, adaptive resolution and frame diagnostics help identify and manage stuttering on larger displays.",
+    "updateSource": "https://github.com/shnider42/daily_flyer/commit/6235b9f7274bab6f1f74dac4848494770226600e",
+    "device": {
+      "best": "desktop",
+      "note": "Keyboard movement and mouse look suit the first-person puzzles and exploration."
+    }
   },
   {
     "id": "breach",
@@ -123,7 +226,11 @@
       "Blacksite 07",
       "Dead Relay",
       "Beneath the Shadow"
-    ]
+    ],
+    "device": {
+      "best": "desktop",
+      "note": "Mouse aiming and keyboard shortcuts help with combat and equipment."
+    }
   },
   {
     "id": "irish-today",
@@ -148,18 +255,23 @@
       "Irish Today Daily",
       "Daily Flyer",
       "Irish Today Improved"
-    ]
+    ],
+    "device": {
+      "best": "mobile",
+      "note": "Short daily reading fits a phone; use desktop for longer history sessions."
+    }
   },
   {
     "id": "garage",
     "title": "Garage Journey",
     "subtitle": "A workshop for your curiosities",
-    "description": "Explore vehicles and instruments, their details, upkeep and possible upgrades.",
+    "description": "Explore vehicles, their components, upkeep and possible upgrades through a personal garage workshop.",
     "type": "tools",
-    "subtype": "Workshop",
+    "subtype": "Vehicle workshop",
     "tags": [
       "Vehicles",
-      "Instruments",
+      "Cars",
+      "Maintenance",
       "Learning"
     ],
     "art": "garage",
@@ -173,7 +285,11 @@
       "Garage",
       "J BMW",
       "JBMW"
-    ]
+    ],
+    "device": {
+      "best": "both",
+      "note": "Check upkeep notes on a phone or explore vehicle component details at a desk."
+    }
   },
   {
     "id": "night-transfer",
@@ -196,7 +312,11 @@
     "dateSource": "First Render service recorded; America/New_York calendar date.",
     "aliases": [
       "Dead Air"
-    ]
+    ],
+    "device": {
+      "best": "desktop",
+      "note": "Mouse look and a larger view make clues and first-person navigation easier."
+    }
   },
   {
     "id": "mypassages",
@@ -220,9 +340,12 @@
     "aliases": [
       "Your Passage",
       "New Passage",
-      "My Passages",
-      "Tim Today"
-    ]
+      "My Passages"
+    ],
+    "device": {
+      "best": "both",
+      "note": "Browse coaching and short exercises on either screen; a keyboard helps with longer reflections."
+    }
   },
   {
     "id": "saltbound",
@@ -243,7 +366,11 @@
     "createdAt": "2026-11-04",
     "datePrecision": "day",
     "dateSource": "First Render service recorded; America/New_York calendar date.",
-    "aliases": []
+    "aliases": [],
+    "device": {
+      "best": "desktop",
+      "note": "A larger view helps with sailing, combat and keeping track of the crew."
+    }
   },
   {
     "id": "empires",
@@ -267,26 +394,32 @@
     "aliases": [
       "The Riverlands",
       "Civilization builder"
-    ]
+    ],
+    "device": {
+      "best": "desktop",
+      "note": "The civilization map, city management and research choices benefit from more screen space."
+    }
   },
   {
     "id": "huddle",
     "title": "Huddle",
-    "subtitle": "Get back into the NFL",
-    "description": "Catch up on NFL teams, games and stories in English, Austrian German, Hindi or Gujarati.",
+    "subtitle": "NFL, caught up",
+    "description": "Catch up on NFL teams, games, standings and weekly stories in English, Austrian German, Hindi or Gujarati. Choose how much context you want and review the source dates behind each briefing.",
     "type": "catch-up",
     "subtype": "NFL",
     "tags": [
       "NFL",
-      "Football",
+      "American football",
       "Catch up",
       "English",
       "Austrian German",
       "Hindi",
-      "Gujarati"
+      "Gujarati",
+      "Team briefings",
+      "Standings"
     ],
     "art": "huddle",
-    "url": "https://dfe-nfl-catch-up.onrender.com/",
+    "url": "https://dfe-nfl-catch-up.onrender.com/?sport=nfl",
     "linkKind": "app",
     "sourceUrl": "https://github.com/shnider42/daily_flyer/tree/feat/nfl-catch-up",
     "createdAt": "2026-11-04",
@@ -295,8 +428,17 @@
     "aliases": [
       "Back in the Huddle",
       "NFL Catch Up",
-      "NFL Catch-up"
-    ]
+      "NFL Catch-up",
+      "Huddle NFL",
+      "https://dfe-nfl-catch-up.onrender.com/"
+    ],
+    "updatedAt": "2026-11-26",
+    "updateSummary": "The November 26 Thanksgiving edition refreshes all 32 team briefings and the 272-game schedule, including 165 finals, six new stories and Week 12 flex changes, with dated sources and marked coverage gaps.",
+    "updateSource": "https://github.com/shnider42/daily_flyer/commit/d2eb864cbc9d2f53a3e5e2e4787797a758348a22",
+    "device": {
+      "best": "mobile",
+      "note": "Short team briefings and explainers suit catching up from a phone."
+    }
   },
   {
     "id": "vineyard",
@@ -320,7 +462,11 @@
     "aliases": [
       "Vineyard",
       "Viticulture inspired"
-    ]
+    ],
+    "device": {
+      "best": "desktop",
+      "note": "Use a larger screen to compare worker spaces, resources and wine orders."
+    }
   },
   {
     "id": "roster-radar",
@@ -344,7 +490,14 @@
     "aliases": [
       "Fantasy Catch Up",
       "Fantasy Football Catch-up"
-    ]
+    ],
+    "updatedAt": "2026-12-10",
+    "updateSummary": "The December 10 Week 14 snapshot includes 3,242 player identities, 24 retained reports, 30 trending adds and all 15 games, with confirmed byes and preserved source timestamps.",
+    "updateSource": "https://github.com/shnider42/daily_flyer/commit/910347723e2832a9e1cd34f26d73a75cfce1d12b",
+    "device": {
+      "best": "desktop",
+      "note": "Player tables, league imports and side-by-side fantasy research are easier at a desk."
+    }
   },
   {
     "id": "lockstep",
@@ -368,7 +521,11 @@
     "aliases": [
       "A Blackwell Escape",
       "Blackwell"
-    ]
+    ],
+    "device": {
+      "best": "desktop",
+      "note": "A larger screen helps with reading clues and working through room puzzles."
+    }
   },
   {
     "id": "next-chapter",
@@ -392,7 +549,11 @@
     "aliases": [
       "Prospect Tracker",
       "Career Journal"
-    ]
+    ],
+    "device": {
+      "best": "desktop",
+      "note": "Typing applications, contact notes and follow-ups is easier with a keyboard."
+    }
   },
   {
     "id": "soph-slump",
@@ -419,7 +580,11 @@
       "Soph Slump",
       "QB Year Two",
       "Year Two Explorer"
-    ]
+    ],
+    "device": {
+      "best": "desktop",
+      "note": "Charts, tables and player comparisons benefit from a larger screen."
+    }
   },
   {
     "id": "magic-catch-up",
@@ -443,37 +608,66 @@
     "aliases": [
       "MTG Catch Up",
       "Magic the Gathering Catch-up"
-    ]
+    ],
+    "updatedAt": "2026-11-26",
+    "updateSummary": "21 selected Magic milestones, with coverage through November 23 and dated context for returning players.",
+    "updateSource": "https://github.com/shnider42/daily_flyer/commit/6a01cd040b1e0a76c53fcc5dcd6d2910a6d2f9af",
+    "device": {
+      "best": "mobile",
+      "note": "Read format guides and work through returning-player paths in short phone sessions."
+    }
   },
   {
     "id": "rlcs",
-    "title": "RLCS Catch Up",
-    "subtitle": "Return to the arena",
-    "description": "Follow Rocket League esports history and pick up the story from your own starting point.",
+    "title": "OverDem0",
+    "subtitle": "Rocket League esports, from OverZer0 to tomorrow",
+    "description": "A bilingual English and Polish guide to Rocket League esports, with the 2021 Spacestation Gaming era, historical results, evolving rosters and a forward-looking view of upcoming competition. Explore the archive or catch up on what comes next.",
     "type": "catch-up",
     "subtype": "Esports",
     "tags": [
       "Rocket League",
       "Spoiler controls",
-      "History"
+      "History",
+      "OverDem0",
+      "Polish",
+      "English",
+      "SSG",
+      "Retals",
+      "Rosters",
+      "Look ahead"
     ],
     "art": "rlcs",
-    "url": "https://rlcs-catch-up.onrender.com/",
+    "url": "https://dfe-overdem0.onrender.com/",
     "linkKind": "app",
-    "sourceUrl": "https://github.com/shnider42/daily_flyer/tree/feat/rlcs-catch-up",
+    "sourceUrl": "https://github.com/shnider42/daily_flyer/tree/feat/overdem0/overdem0",
     "createdAt": "2026-10-26",
     "datePrecision": "day",
     "dateSource": "First Render service recorded; America/New_York calendar date.",
     "aliases": [
       "Rocket League Championship Series",
-      "Rocket League Catch-up"
-    ]
+      "Rocket League Catch-up",
+      "OverDem0",
+      "RLCS Catch Up",
+      "2021 SSG",
+      "Retals",
+      "rlcs-catch-up.onrender.com",
+      "Rocket League Catch Up",
+      "OverZero",
+      "OverZer0"
+    ],
+    "updatedAt": "2026-11-29",
+    "updateSummary": "Added the OverDem0 English/Polish edition with historical rosters, a dated competitive snapshot, transfer watch, and separate touch-first and desktop layouts.",
+    "updateSource": "https://github.com/shnider42/daily_flyer/commit/fdd159d0d1fd3d65a53f3398e27c3639f3601ab8",
+    "device": {
+      "best": "both",
+      "note": "English and Polish esports history and roster updates on mobile or desktop; the newest edition has a touch-first layout."
+    }
   },
   {
     "id": "skyward",
     "title": "SKYWARD",
     "subtitle": "A century of flight",
-    "description": "Fly 20 aircraft through solo missions and passenger routes, plus multiplayer dogfights and co-op.",
+    "description": "Fly 20 aircraft through combat operations, an eight-chapter crisis campaign, flying challenges, passenger routes and multiplayer dogfights, or share a B-17, AC-130, C-47 or F-14 with human or AI crew in four Crew Flights.",
     "type": "games",
     "subtype": "Flight",
     "tags": [
@@ -482,7 +676,21 @@
       "Multiplayer",
       "Co-op",
       "2v2",
-      "4 players"
+      "4 players",
+      "Parachute",
+      "Operations",
+      "Ground battles",
+      "Countermeasures",
+      "Boss battles",
+      "Crew Flight",
+      "AI pilots",
+      "B-17",
+      "AC-130",
+      "C-47",
+      "F-14",
+      "Crisis campaign",
+      "Missile interception",
+      "A Quiet Horizon"
     ],
     "art": "skyward",
     "url": "https://dfe-skyward.onrender.com/",
@@ -493,7 +701,14 @@
     "dateSource": "First documented build in the SKYWARD project thread, America/New_York; Render service followed 6 Nov.",
     "aliases": [
       "Skyward Flight"
-    ]
+    ],
+    "updatedAt": "2026-12-05",
+    "updateSummary": "A Quiet Horizon adds eight crisis operations with launch prevention, missile interception and detonation escapes. Directional flash, lingering clouds and radiation warning audio extend the aftermath across both graphics modes.",
+    "updateSource": "https://github.com/shnider42/daily_flyer/commit/b49958ea5aa10fe3a5fa67122ab1d9d53f7d67dd",
+    "device": {
+      "best": "desktop",
+      "note": "Separate flight controls, mouse look and cockpit detail suit a keyboard and larger display."
+    }
   },
   {
     "id": "hockey",
@@ -519,19 +734,29 @@
     "aliases": [
       "Pocket Sports",
       "NHL"
-    ]
+    ],
+    "updatedAt": "2026-11-09",
+    "updateSummary": "Role-based execution ratings and directional placement improve passing and shooting, with aiming guides showing intended targets and uncertainty.",
+    "updateSource": "https://github.com/shnider42/daily_flyer/commit/3624f74bdde056f4dbc0998c7f1a2f01291609cc",
+    "device": {
+      "best": "mobile",
+      "note": "Touch movement and action buttons support phone play; keyboard and gamepad controls suit desktop."
+    }
   },
   {
     "id": "soccer",
     "title": "Pocket Soccer",
     "subtitle": "Under the floodlights",
-    "description": "Play 11-a-side soccer with European clubs, historic Dortmund teams, cup play and directional passes and crosses.",
+    "description": "Play 11-a-side soccer solo or in private online 1v1, with European clubs, historic Dortmund teams, cup play and directional passes and crosses.",
     "type": "games",
     "subtype": "Sports",
     "tags": [
       "Soccer",
       "Solo",
-      "Arcade"
+      "Arcade",
+      "Multiplayer",
+      "Online",
+      "1v1"
     ],
     "art": "soccer",
     "url": "https://dfe-pocket-soccer.onrender.com/sports/?sport=soccer",
@@ -544,7 +769,14 @@
       "Pocket Sports",
       "European Football",
       "Dortmund"
-    ]
+    ],
+    "updatedAt": "2026-12-03",
+    "updateSummary": "Translucent controls now overlay the pitch, with saved opacity, size, position and dead-zone settings, a live preview and reliable simultaneous touch input. Existing Soccer actions and private online 1v1 remain available.",
+    "updateSource": "https://github.com/shnider42/daily_flyer/commit/8817d7dca9b92ff5dc8ca15b720c717b9a0478bd",
+    "device": {
+      "best": "mobile",
+      "note": "Play with thumb controls on a phone or use keyboard and gamepad controls at a desk."
+    }
   },
   {
     "id": "sleeve-notes",
@@ -570,7 +802,11 @@
       "Vinyl Crossovers",
       "Music Master",
       "Sleeve Notes"
-    ]
+    ],
+    "device": {
+      "best": "desktop",
+      "note": "A larger screen helps trace music connections and compare album credits."
+    }
   },
   {
     "id": "battlezone",
@@ -593,7 +829,11 @@
     "dateSource": "First saved Battlezone build in project history; the Render service was added later on 29 Oct.",
     "aliases": [
       "Battlezone"
-    ]
+    ],
+    "device": {
+      "best": "desktop",
+      "note": "Keyboard steering and a clear view of distant targets suit arcade tank combat."
+    }
   },
   {
     "id": "when-ants-stare",
@@ -616,7 +856,11 @@
     "dateSource": "First Render service recorded; America/New_York calendar date.",
     "aliases": [
       "When Ants Stare"
-    ]
+    ],
+    "device": {
+      "best": "mobile",
+      "note": "A phone suits reading a few pages at a time with saved reading progress."
+    }
   },
   {
     "id": "last-exit",
@@ -641,7 +885,11 @@
       "Last Exit Driving",
       "Boston",
       "Cambridge"
-    ]
+    ],
+    "device": {
+      "best": "desktop",
+      "note": "Driving, police chases and switching to on-foot play benefit from keyboard controls."
+    }
   },
   {
     "id": "afterglow",
@@ -665,7 +913,11 @@
     "aliases": [
       "Shows Tracker",
       "Live Music Tracker"
-    ]
+    ],
+    "device": {
+      "best": "mobile",
+      "note": "Browse artists and shows, then save discoveries while you are out."
+    }
   },
   {
     "id": "claim-denied",
@@ -688,7 +940,11 @@
     "dateSource": "First Render service recorded; America/New_York calendar date.",
     "aliases": [
       "Executive Retreat"
-    ]
+    ],
+    "device": {
+      "best": "desktop",
+      "note": "Mouse aiming and quick weapon or barricade choices are easier on a larger screen."
+    }
   },
   {
     "id": "magic-duel",
@@ -713,7 +969,11 @@
       "Magic Duel Tabletop",
       "Magic Duel Tabletop v2",
       "Mag the Gag"
-    ]
+    ],
+    "device": {
+      "best": "desktop",
+      "note": "The tabletop, card text, mana and blocking choices are easier to read together."
+    }
   },
   {
     "id": "relay-fieldguide",
@@ -738,13 +998,17 @@
       "Ragnar prototype",
       "Relay Companion",
       "Race-day Companion"
-    ]
+    ],
+    "device": {
+      "best": "both",
+      "note": "Read the guide on a phone; a keyboard helps with team rosters and planning notes."
+    }
   },
   {
     "id": "farwake",
     "title": "FARWAKE",
     "subtitle": "The Quiet Earth",
-    "description": "Pilot ships, explore varied planets and stations, and investigate Earth's silence in a shared galaxy.",
+    "description": "Pilot ships, explore planets and stations, join faction crews and fight through ground and space battles in a shared galaxy.",
     "type": "games",
     "subtype": "Space exploration",
     "tags": [
@@ -752,7 +1016,9 @@
       "Solo",
       "Multiplayer",
       "Exploration",
-      "Campaign"
+      "Campaign",
+      "Faction fleets",
+      "Ground combat"
     ],
     "art": "farwake",
     "url": "https://dfe-farwake.onrender.com/",
@@ -764,19 +1030,42 @@
     "aliases": [
       "The Quiet Earth",
       "Farwake Galaxy"
-    ]
+    ],
+    "updatedAt": "2026-11-29",
+    "updateSummary": "Clearer Sol inspections, survivor custody and campaign continuity preserve completed journeys and distinguish route permission from departure screening.",
+    "updateSource": "https://github.com/shnider42/daily_flyer/commit/ba6ff347f1c53c81534a520390a47e818fb526b2",
+    "device": {
+      "best": "desktop",
+      "note": "Ship controls, crew management and ground combat benefit from a keyboard and more screen space."
+    }
   },
   {
     "id": "dayboard",
     "title": "Dayboard",
     "subtitle": "A little room for what is next",
-    "description": "Organize personal tasks and projects with a Kanban board, Today view and local backups.",
+    "description": "Plan tasks, projects and recurring work with custom areas, a Today shortlist and reviewed imports. Keep a board in this browser or sign in to sync your private board across devices, with adjustable display settings and backup/export.",
     "type": "tools",
     "subtype": "Personal board",
     "tags": [
       "Tasks",
       "Planning",
-      "Local storage"
+      "Local storage",
+      "Custom areas",
+      "Recurring tasks",
+      "Display settings",
+      "Backup and export",
+      "File import",
+      "Pasted text",
+      "ClickUp",
+      "Monday",
+      "Slack",
+      "Teams",
+      "OneNote",
+      "Area colors",
+      "Urgency emphasis",
+      "Projects",
+      "Private account",
+      "Cross-device sync"
     ],
     "art": "dayboard",
     "url": "https://dfe-dayboard.onrender.com/",
@@ -788,13 +1077,20 @@
     "aliases": [
       "Personal Kanban",
       "Life Board"
-    ]
+    ],
+    "updatedAt": "2026-12-12",
+    "updateSummary": "Optional private-account sync across devices, clearer sign-in and recovery, and Dayboard Core 1.0 shared with Mayhem Managed for consistent task cards, recurrence, imports and display rules. Each app keeps its own workspaces.",
+    "updateSource": "https://github.com/shnider42/daily_flyer/commit/4bae8aa3c70ed690456045c84c2a56812ce647b5",
+    "device": {
+      "best": "desktop",
+      "note": "A wide board and keyboard suit planning; a phone works for quick Today check-ins."
+    }
   },
   {
     "id": "pocket-baseball",
     "title": "Pocket Baseball",
     "subtitle": "Read the pitch. Play the whole field.",
-    "description": "Play solo or private 1v1 baseball with a Fenway-inspired park, varied pitchers, rosters and baserunning choices.",
+    "description": "Play solo or private 1v1 baseball across nine distinct parks, with seven clubs, 17 pitch types, varied fielders and full baserunning choices.",
     "type": "games",
     "subtype": "Sports",
     "tags": [
@@ -814,8 +1110,20 @@
     "aliases": [
       "3D baseball",
       "Fenway",
-      "Pocket Baseball"
-    ]
+      "Pocket Baseball",
+      "Shea Stadium",
+      "Wrigley Field",
+      "PNC Park",
+      "Oracle Park",
+      "Knuckleball"
+    ],
+    "updatedAt": "2026-12-07",
+    "updateSummary": "Readable out animations, possession cues and timed slides improve phone play. Tag replays and eligible solo challenges join matching scenery collisions, revised hard contact and smarter decisions on extra bases.",
+    "updateSource": "https://github.com/shnider42/daily_flyer/commit/59bfc718cac6c2fc47826a7152b1e6d1079c4737",
+    "device": {
+      "best": "mobile",
+      "note": "Mobile-first touch controls; a larger desktop field view can help with pitching, fielding and baserunning."
+    }
   },
   {
     "id": "sunday-broadcast",
@@ -842,7 +1150,14 @@
       "3D football",
       "NFL 2K5",
       "Sunday Football"
-    ]
+    ],
+    "updatedAt": "2026-11-14",
+    "updateSummary": "Mouse-led receiver passing, optional hardcore free aim, smoother desktop play and camera controls.",
+    "updateSource": "https://github.com/shnider42/daily_flyer/commit/a79e545346241caa4921e8ec69530b7cd3736e8d",
+    "device": {
+      "best": "desktop",
+      "note": "Mouse-led passing and a wide view of the field suit desktop play."
+    }
   },
   {
     "id": "shenanigans-golf",
@@ -871,7 +1186,14 @@
       "Mini golf",
       "Crazy golf",
       "18 holes"
-    ]
+    ],
+    "updatedAt": "2026-11-14",
+    "updateSummary": "Stroke or points scoring, practice holes and mid-round joining with the seat score intact.",
+    "updateSource": "https://github.com/shnider42/daily_flyer/commit/19b6c8cf0288e9d9722f5d0463e910d64bfe3b59",
+    "device": {
+      "best": "both",
+      "note": "Touch or click to aim, adjust power and putt; on-screen buttons handle fine adjustments."
+    }
   },
   {
     "id": "corner-pocket",
@@ -900,7 +1222,14 @@
       "Billiards",
       "Eight-ball",
       "8 ball"
-    ]
+    ],
+    "updatedAt": "2026-11-14",
+    "updateSummary": "Private two-player rooms, shared-device turns, called 8-ball pockets and rematches.",
+    "updateSource": "https://github.com/shnider42/daily_flyer/commit/4dd386863af0a12afc9bcfb95769ab635b0b4809",
+    "device": {
+      "best": "mobile",
+      "note": "Aim by touch or mouse; the table turns vertically on phones and shots wait for you."
+    }
   },
   {
     "id": "low-water",
@@ -926,6 +1255,1186 @@
       "Low Water",
       "Bellwether Station",
       "Industrial horror"
-    ]
+    ],
+    "updatedAt": "2026-11-08",
+    "updateSummary": "Five chapters, local checkpoints, three guidance levels and a mobile pause fix.",
+    "updateSource": "https://github.com/shnider42/daily_flyer/commit/8a95ae449ecbd397d21ac2c453931ae534862b25",
+    "device": {
+      "best": "desktop",
+      "note": "Mouse look and a larger view help with machinery puzzles and first-person exploration."
+    }
+  },
+  {
+    "id": "skybreak",
+    "title": "SKYBREAK",
+    "subtitle": "One island. Ten contenders.",
+    "description": "Drop into a ten-player island battle royale with scavenged weapons, buildable walls and ramps, and a closing storm. Bots fill empty seats.",
+    "type": "games",
+    "subtype": "Battle royale",
+    "tags": [
+      "3D",
+      "Multiplayer",
+      "10 players",
+      "Solo",
+      "Bots",
+      "Building"
+    ],
+    "art": "skybreak",
+    "url": "https://dfe-skybreak.onrender.com/",
+    "linkKind": "app",
+    "sourceUrl": "https://github.com/shnider42/daily_flyer/tree/feat/skybreak-royale",
+    "createdAt": "2026-11-14",
+    "datePrecision": "day",
+    "dateSource": "First game build and Render deployment verified; America/New_York calendar date.",
+    "aliases": [
+      "Skybreak Royale",
+      "Battle Royale",
+      "Fortnite concept"
+    ],
+    "updatedAt": "2026-11-14",
+    "updateSummary": "Solo practice, quick matches and private rooms, with gliders, building and controller or touch controls.",
+    "updateSource": "https://github.com/shnider42/daily_flyer/commit/cff20f8cad3175142494e3ae7e859f21b8f2be39",
+    "device": {
+      "best": "desktop",
+      "note": "Fast aiming, building and storm awareness are easier with mouse and keyboard."
+    }
+  },
+  {
+    "id": "trailmark",
+    "title": "Trailmark",
+    "subtitle": "Find the next turn",
+    "description": "A hiking pilot for Four Ponds in Bourne, with a local trail map, GPS route checks, checkpoint guidance and offline saving.",
+    "type": "tools",
+    "subtype": "Hiking pilot",
+    "tags": [
+      "Outdoors",
+      "Hiking",
+      "Maps",
+      "GPS",
+      "GPX",
+      "Four Ponds",
+      "Bourne"
+    ],
+    "art": "trailmark",
+    "url": "https://dfe-trailmark.onrender.com/",
+    "linkKind": "app",
+    "sourceUrl": "https://github.com/shnider42/daily_flyer/tree/feat/trailmark-hiking",
+    "createdAt": "2026-11-14",
+    "datePrecision": "day",
+    "dateSource": "First Trailmark build and public Render deployment verified; America/New_York calendar date.",
+    "aliases": [
+      "Four Ponds",
+      "Bourne hiking",
+      "Trail guide"
+    ],
+    "updatedAt": "2026-11-14",
+    "updateSummary": "Route imports, local field notes and GPX export. GPS monitoring needs the app visible; routes await field checks.",
+    "updateSource": "https://github.com/shnider42/daily_flyer/commit/67f5389b799ed335b6cdc5d989f539c2bddf9683",
+    "device": {
+      "best": "mobile",
+      "note": "Phone GPS supports trail checks; keep the app visible while using the hiking pilot."
+    }
+  },
+  {
+    "id": "loudsource",
+    "title": "Loudsource",
+    "subtitle": "Let the room pick the next song",
+    "description": "Request songs, vote on the party queue and play trivia or polls from your phone. Guests join with a nickname; the host controls Spotify.",
+    "type": "tools",
+    "subtype": "Party music",
+    "tags": [
+      "Music",
+      "Party",
+      "Voting",
+      "Spotify",
+      "Trivia",
+      "Polls",
+      "Asynchronous"
+    ],
+    "art": "loudsource",
+    "url": "https://ds-ls-1.onrender.com/",
+    "linkKind": "app",
+    "sourceUrl": "https://github.com/shnider42/daily_flyer/tree/loudsource",
+    "createdAt": "2026-04-21",
+    "datePrecision": "day",
+    "dateSource": "Earliest verified Render service creation: April 22 at 03:18 UTC, April 21 in America/New_York. The party redesign shipped November 14.",
+    "aliases": [
+      "Loud Source",
+      "Loudsource4",
+      "Party playlist",
+      "ds-ls-1"
+    ],
+    "updatedAt": "2026-11-27",
+    "updateSummary": "Hosts explicitly start and end Spotify control; sessions expire after 12 hours without host Spotify actions, respect paused playback and stop inactive background requests.",
+    "updateSource": "https://github.com/shnider42/daily_flyer/commit/ced4ec650e66ffdb91a4d6e3025bde98c55deda6",
+    "device": {
+      "best": "mobile",
+      "note": "Guests vote and request songs from phones; a desktop suits the host controls."
+    }
+  },
+  {
+    "id": "gravebloom",
+    "title": "GRAVEBLOOM",
+    "subtitle": "A descent for one to four",
+    "description": "Choose Warrior, Archer or Wizard for a Diablo-style action RPG with three dungeon areas, boss battles and randomized loot. Play alone or in a party of four; claim boss hearts for powers and tougher enemies, or cleanse them to strengthen the party.",
+    "type": "games",
+    "subtype": "Action RPG",
+    "tags": [
+      "Top-down",
+      "Action RPG",
+      "Solo",
+      "Co-op",
+      "Multiplayer",
+      "1–4 players",
+      "Random loot"
+    ],
+    "art": "gravebloom",
+    "url": "https://dfe-gravebloom.onrender.com/",
+    "linkKind": "app",
+    "sourceUrl": "https://github.com/shnider42/daily_flyer/tree/feat/gravebloom",
+    "createdAt": "2026-11-19",
+    "datePrecision": "day",
+    "dateSource": "First Gravebloom build commit 37babe3, 19 Nov 2026 at 18:19 America/New_York.",
+    "aliases": [
+      "Gravebloom",
+      "Diablo",
+      "Diablo-like",
+      "Diablo based",
+      "Loot RPG",
+      "Warrior Archer Wizard"
+    ],
+    "updatedAt": "2026-11-19",
+    "updateSummary": "First playable descent: three classes, three areas and bosses, personal loot and four-player co-op. Includes solo checkpoints and party reconnect fixes.",
+    "updateSource": "https://github.com/shnider42/daily_flyer/commit/27dc1659e28194d9e9b2e0df5da0a3b38c1317cc",
+    "device": {
+      "best": "both",
+      "note": "Touch uses assisted targeting; mouse and keyboard give direct aim and ability shortcuts."
+    }
+  },
+  {
+    "id": "volleyball",
+    "title": "Pocket Volleyball",
+    "subtitle": "A little sand. A good rally.",
+    "description": "Play 2-on-2 beach doubles with a CPU teammate, share one screen for versus or co-op, or invite a friend into a private online court. Bump, set, spike, dive and block through best-of-three matches, with quick sets to 11 or classic sets to 21.",
+    "type": "games",
+    "subtype": "Sports",
+    "tags": [
+      "Volleyball",
+      "Beach doubles",
+      "Top-down",
+      "Solo",
+      "Local versus",
+      "Co-op",
+      "Online",
+      "2 players",
+      "Touch",
+      "Keyboard",
+      "Gamepad"
+    ],
+    "art": "volleyball",
+    "url": "https://dfe-pocket-volleyball.onrender.com/",
+    "linkKind": "app",
+    "sourceUrl": "https://github.com/shnider42/daily_flyer/tree/feat/pocket-volleyball",
+    "createdAt": "2026-11-22",
+    "datePrecision": "day",
+    "dateSource": "First Pocket Volleyball build and Render release, 22 Nov 2026 in America/New_York; source commit dc6190071b03e0e85a1d14608746439657e83813.",
+    "aliases": [
+      "Pocket Volley",
+      "Beach volleyball",
+      "Pocket Sports Volleyball"
+    ],
+    "updatedAt": "2026-11-22",
+    "updateSummary": "First playable release, v0.1.0: solo doubles, same-screen versus and co-op, and private online versus or co-op for two devices. Touch, keyboard and gamepad controls; online reconnect pauses the match until both players are ready.",
+    "updateSource": "https://github.com/shnider42/daily_flyer/commit/dc6190071b03e0e85a1d14608746439657e83813",
+    "device": {
+      "best": "mobile",
+      "note": "Touch controls suit solo or online play; local two-player play uses a shared keyboard or gamepads."
+    }
+  },
+  {
+    "id": "chalk",
+    "title": "CHALK",
+    "subtitle": "Stay with your squad",
+    "description": "Lead a four-person squad through 19 top-down missions, solo or in two-player online co-op. Fight on foot or crew tanks and APCs with AI teammates, component damage, repairs and distinct destruction effects.",
+    "type": "games",
+    "subtype": "Squad action",
+    "tags": [
+      "Top-down",
+      "Solo",
+      "Co-op",
+      "Multiplayer",
+      "2 players",
+      "Squad",
+      "AI teammates",
+      "Missions",
+      "Rescue",
+      "Touch",
+      "Keyboard",
+      "APC",
+      "Sniper",
+      "Motor Pool",
+      "Tanks",
+      "Combined arms",
+      "Crew repairs"
+    ],
+    "art": "chalk",
+    "url": "https://dfe-chalk.onrender.com/",
+    "linkKind": "app",
+    "sourceUrl": "https://github.com/shnider42/daily_flyer/tree/feat/chalk-mogadishu/games/chalk",
+    "createdAt": "2026-11-22",
+    "datePrecision": "day",
+    "dateSource": "First CHALK build, 22 Nov 2026 in America/New_York.",
+    "aliases": [
+      "Chalk",
+      "Black Hawk Down",
+      "Mogadishu",
+      "Squad game"
+    ],
+    "updatedAt": "2026-12-03",
+    "updateSummary": "Four larger battlefields add playable tank crews; separate track, engine, gun and optics damage can disable vehicles or lead to fires, cookoffs and ammunition detonations, with crew bailout and repairs.",
+    "updateSource": "https://github.com/shnider42/daily_flyer/commit/c99f570253733b39ff796f929791037c5658322a",
+    "device": {
+      "best": "desktop",
+      "note": "Mouse aiming, squad orders, map pings and rebindable shortcuts suit desktop play."
+    }
+  },
+  {
+    "id": "lmw",
+    "title": "LMW Connections",
+    "subtitle": "Leadership MetroWest event follow-through",
+    "description": "An independent alumni networking pilot for sharing interests, volunteering and committee preferences, with consent-based follow-up and a separate organizer workspace.",
+    "type": "tools",
+    "subtype": "Community",
+    "tags": [
+      "Networking",
+      "Alumni",
+      "Volunteering",
+      "Events"
+    ],
+    "art": "lmw",
+    "url": "https://dfe-lmw.onrender.com/?event=networking-night",
+    "linkKind": "app",
+    "sourceUrl": "https://github.com/shnider42/daily_flyer/tree/feat/lmw-connect",
+    "createdAt": "2026-11-20",
+    "datePrecision": "day",
+    "dateSource": "First LMW implementation commit and Render service recorded on November 20, 2026; America/New_York calendar date.",
+    "aliases": [
+      "LMW",
+      "Leadership MetroWest",
+      "Leadership Metrowest",
+      "LMW Connect",
+      "LMW Connections",
+      "Alumni Networking"
+    ],
+    "updatedAt": "2026-11-21",
+    "updateSummary": "Added the supplied logo with a coordinated navy and orange palette.",
+    "updateSource": "https://github.com/shnider42/daily_flyer/commit/32a36ddc130ca98c6cd753ed2df917576d734a08",
+    "device": {
+      "best": "mobile",
+      "note": "Guests can complete the event form on a phone; organizers benefit from a larger screen."
+    }
+  },
+  {
+    "id": "suncoast",
+    "title": "SUNCOAST",
+    "subtitle": "Three islands. Your way through the city.",
+    "description": "Explore three islands and eighteen story missions, solo or in a separate co-op campaign for up to four players, with shared vehicles, enterable buildings and lasting choices.",
+    "type": "games",
+    "subtype": "Adventure",
+    "tags": [
+      "Top down",
+      "Open world",
+      "Driving",
+      "Story",
+      "Solo",
+      "Co-op",
+      "Multiplayer",
+      "4 players"
+    ],
+    "art": "suncoast",
+    "url": "https://dfe-suncoast.onrender.com/",
+    "linkKind": "app",
+    "sourceUrl": "https://github.com/shnider42/daily_flyer/tree/feat/suncoast",
+    "createdAt": "2026-11-19",
+    "datePrecision": "day",
+    "dateSource": "First SUNCOAST implementation commit and Render service recorded just before 8 p.m. on November 19, 2026; America/New_York calendar date.",
+    "aliases": [
+      "Suncoast",
+      "Bahía Lucero",
+      "Bahia Lucero",
+      "Lucía Reyes",
+      "Lucia Reyes",
+      "Miami",
+      "GTA"
+    ],
+    "updatedAt": "2026-11-24",
+    "updateSummary": "Private co-op crews share one city, missions and vehicle seats, with invite codes, reconnect support, host transfer and separate crew checkpoints that preserve solo saves.",
+    "updateSource": "https://github.com/shnider42/daily_flyer/commit/20b76f50b972e9f35cbd00f58c33156f96e2bb94",
+    "device": {
+      "best": "desktop",
+      "note": "Driving, aiming and city navigation benefit from a keyboard and a wider view."
+    }
+  },
+  {
+    "id": "first-riff",
+    "title": "First Riff",
+    "subtitle": "From the first rehearsal to the first show",
+    "description": "Plan a metal band's rehearsals, songs, setlists and gigs, then export a band page from a browser-local workspace.",
+    "type": "tools",
+    "subtype": "Music workspace",
+    "tags": [
+      "Music",
+      "Bands",
+      "Setlists",
+      "Rehearsal",
+      "Local storage"
+    ],
+    "art": "first-riff",
+    "url": "https://first-riff.onrender.com/?theme=metal_band",
+    "linkKind": "app",
+    "sourceUrl": "https://github.com/shnider42/daily_flyer/tree/agent/metal-band-starter",
+    "createdAt": "2026-09-30",
+    "datePrecision": "day",
+    "dateSource": "First First Riff implementation commit and Render service recorded September 30, 2026; America/New_York calendar date.",
+    "aliases": [
+      "Metal Band",
+      "Metal Band Starter",
+      "metal_band",
+      "Band Planner",
+      "First Riff"
+    ],
+    "device": {
+      "best": "desktop",
+      "note": "A keyboard and larger workspace help with songs, setlists and band-page exports."
+    }
+  },
+  {
+    "id": "galaxy-granite",
+    "title": "Galaxy Granite Journal",
+    "subtitle": "Countertop ideas and project guidance",
+    "description": "Browse daily homeowner articles about countertop materials, project planning, installation and care.",
+    "type": "stories",
+    "subtype": "Homeowner journal",
+    "tags": [
+      "Home",
+      "Countertops",
+      "Materials",
+      "Project planning"
+    ],
+    "art": "galaxy-granite",
+    "url": "https://galgran.onrender.com/?theme=galaxy_granite_daily",
+    "linkKind": "app",
+    "sourceUrl": "https://github.com/shnider42/daily_flyer/tree/agent/galaxy-granite-daily",
+    "createdAt": "2026-07-13",
+    "datePrecision": "day",
+    "dateSource": "First Galaxy Granite theme commit and Render service recorded July 13, 2026; America/New_York calendar date.",
+    "aliases": [
+      "Galaxy Granite",
+      "Galaxy Granite Daily",
+      "galaxy_granite_daily",
+      "Galgran",
+      "Countertop Ideas"
+    ],
+    "device": {
+      "best": "both",
+      "note": "Read homeowner articles on a phone or compare project ideas on a larger screen."
+    }
+  },
+  {
+    "id": "hll-daily",
+    "title": "Hell Let Loose Field Brief",
+    "subtitle": "A daily briefing for your squad",
+    "description": "An unofficial Hell Let Loose field guide with daily command intent, map and weapon notes, radio discipline, squad logistics, and historical context.",
+    "type": "catch-up",
+    "subtype": "Game field guide",
+    "tags": [
+      "Hell Let Loose",
+      "HLL",
+      "Squad",
+      "Leadership",
+      "Logistics",
+      "History"
+    ],
+    "art": "hll-daily",
+    "url": "https://hll-daily.onrender.com/?theme=hell_let_loose",
+    "linkKind": "app",
+    "sourceUrl": "https://github.com/shnider42/daily_flyer/tree/agent/hell-let-loose-theme-staging",
+    "createdAt": "2026-07-23",
+    "datePrecision": "day",
+    "dateSource": "First Hell Let Loose Field Brief source build and Render service on July 23, 2026; America/New_York calendar date. Source commit c5ca1b3e38c5515f85c4890b8accddab7d9e7c13.",
+    "aliases": [
+      "HLL Daily",
+      "Hell Let Loose Daily",
+      "Field Brief",
+      "hell_let_loose"
+    ],
+    "updatedAt": "2026-11-26",
+    "updateSummary": "Updated for released Update 21, open issues and the revised Update 22 plan, with confirmed changes separated from planned work.",
+    "updateSource": "https://github.com/shnider42/daily_flyer/commit/a8966bcfc6e709fe8043f32146b577786e2f0608",
+    "device": {
+      "best": "mobile",
+      "note": "Keep briefings and squad reference notes beside you on a phone."
+    }
+  },
+  {
+    "id": "magic-quadratic",
+    "title": "Commander Opening Plan",
+    "subtitle": "Test your deck’s early turns",
+    "description": "A Magic: The Gathering Commander deck-planning prototype. Import a decklist, look up card data, and explore early-game readiness and possible deck adjustments.",
+    "type": "tools",
+    "subtype": "Deck planning",
+    "tags": [
+      "Magic",
+      "MTG",
+      "Commander",
+      "Decklist",
+      "Moxfield",
+      "Simulation"
+    ],
+    "art": "magic-quadratic",
+    "url": "https://magic-quadratic.onrender.com/?theme=commander_readiness",
+    "linkKind": "app",
+    "sourceUrl": "https://github.com/shnider42/daily_flyer/tree/feat/deck-intake-mode",
+    "createdAt": "2026-05-15",
+    "datePrecision": "day",
+    "dateSource": "First Commander readiness theme commit 5081ffd86af5315907af13c39078e20c65abac42 and first Render service on May 15, 2026; America/New_York calendar date.",
+    "aliases": [
+      "Magic Quadratic",
+      "Commander Readiness",
+      "Commander deck intake",
+      "Deck Intake",
+      "commander_readiness"
+    ],
+    "device": {
+      "best": "desktop",
+      "note": "Decklist imports, card data and simulation results benefit from a keyboard and larger screen."
+    }
+  },
+  {
+    "id": "birthday",
+    "title": "BirthDay Today",
+    "subtitle": "Birthdays and a little history",
+    "description": "A birthday calendar and message-drafting companion, with on-this-day history, famous birthdays, music, sports and other date-specific facts.",
+    "type": "tools",
+    "subtype": "Birthday companion",
+    "tags": [
+      "Birthdays",
+      "Calendar",
+      "History",
+      "Messages",
+      "Daily facts"
+    ],
+    "art": "birthday",
+    "url": "https://this-day-birthday.onrender.com/?theme=this_day_birthday",
+    "linkKind": "app",
+    "sourceUrl": "https://github.com/shnider42/daily_flyer/tree/feat/birthday-content-quality",
+    "createdAt": "2026-04-06",
+    "datePrecision": "day",
+    "dateSource": "First Birthday Flyer theme source commit a4293455d1460853b8879941bc72a654df3a8260 on April 6, 2026; America/New_York calendar date. The hosting service predates this theme source.",
+    "aliases": [
+      "This Day Birthday",
+      "Birthday Today",
+      "Birthday Flyer",
+      "this_day_birthday"
+    ],
+    "device": {
+      "best": "mobile",
+      "note": "Check birthdays and draft a quick greeting from your phone."
+    }
+  },
+  {
+    "id": "passages-daily",
+    "title": "Passages Daily",
+    "subtitle": "One skill, one next step",
+    "description": "A daily practice companion for students, families, mentors and coaches, with real-world skills, interactive scenarios, reflection prompts and small next steps.",
+    "type": "tools",
+    "subtype": "Daily practice",
+    "tags": [
+      "Skills",
+      "Confidence",
+      "Students",
+      "Reflection",
+      "Coaching",
+      "Interactive"
+    ],
+    "art": "passages-daily",
+    "url": "https://tim-today.onrender.com/?theme=topic_signal_daily",
+    "linkKind": "app",
+    "sourceUrl": "https://github.com/shnider42/daily_flyer/blob/staging/daily_flyer/themes/topic_signal_daily.py",
+    "createdAt": "2026-05-13",
+    "datePrecision": "day",
+    "dateSource": "First Topic Signal Daily / Passages Daily theme commit 32992a9ebcd34d647abf6146ffe248624937d008 and first Render service on May 13, 2026; America/New_York calendar date.",
+    "aliases": [
+      "Tim Today",
+      "Topic Signal Daily",
+      "My Passages Daily",
+      "topic_signal_daily"
+    ],
+    "device": {
+      "best": "mobile",
+      "note": "Short scenarios and reflection prompts fit a few minutes on a phone."
+    }
+  },
+  {
+    "id": "farwake-lost-expeditions",
+    "title": "FARWAKE: Lost Expeditions",
+    "subtitle": "Three witnesses before the silence",
+    "description": "Explore illustrated mystery chapters on Luna, Mars and Callisto, set 93 years before Farwake. Solve equipment puzzles, compare records and follow three witnesses as routine work becomes an emergency.",
+    "type": "games",
+    "subtype": "Exploration mystery",
+    "tags": [
+      "Illustrated adventure",
+      "Solo",
+      "Mystery",
+      "Equipment puzzles",
+      "Atmospheric horror",
+      "Farwake",
+      "Prequel",
+      "Touch",
+      "Keyboard"
+    ],
+    "art": "farwake",
+    "url": "https://dfe-farwake-lost-expeditions.onrender.com/",
+    "linkKind": "app",
+    "sourceUrl": "https://github.com/shnider42/daily_flyer/tree/feat/farwake-lost-expeditions",
+    "createdAt": "2026-11-24",
+    "datePrecision": "day",
+    "dateSource": "First playable Nightglass release, 24 Nov 2026 in America/New_York; source commit f671d2b8ce1fd2f39d06f29810cbf1c565e41413.",
+    "aliases": [
+      "Nightglass",
+      "The Nightglass Listening Shaft",
+      "Farwake Lost Expeditions",
+      "Lost Expeditions",
+      "The Empty Track",
+      "No Arrival Logged",
+      "Luna",
+      "Mars",
+      "Callisto"
+    ],
+    "updatedAt": "2026-11-26",
+    "updateSummary": "Three selectable illustrated mystery chapters on Luna, Mars and Callisto add independent progress and equipment puzzles set 93 years before Farwake.",
+    "updateSource": "https://github.com/shnider42/daily_flyer/commit/1725814f28d1ae7aa4b02476c51bc0dca8f39758",
+    "device": {
+      "best": "both",
+      "note": "Tap or click through illustrated scenes and equipment puzzles; a larger screen helps with close inspection."
+    }
+  },
+  {
+    "id": "ball-knowledge",
+    "title": "Ball Knowledge",
+    "subtitle": "Every subject. Every second.",
+    "description": "Race the clock through general trivia, from common knowledge to one-of-one deep cuts. Rarer answers earn more points on a shared leaderboard.",
+    "type": "games",
+    "subtype": "Trivia",
+    "tags": [
+      "Trivia",
+      "Quiz",
+      "General knowledge",
+      "Solo",
+      "Leaderboard",
+      "History",
+      "Science",
+      "Music"
+    ],
+    "art": "ball-knowledge",
+    "url": "https://dfe-ball-knowledge.onrender.com/",
+    "linkKind": "app",
+    "sourceUrl": "https://github.com/shnider42/daily_flyer/tree/feat/ball-knowledge",
+    "createdAt": "2026-11-25",
+    "datePrecision": "day",
+    "dateSource": "First Ball Knowledge build in its DFE project thread; America/New_York calendar date.",
+    "aliases": [
+      "Ball Knowledge",
+      "General Trivia",
+      "Knowledge Quiz"
+    ],
+    "device": {
+      "best": "both",
+      "note": "Quick tap answers on a phone; keyboard shortcuts on desktop. Category practice includes an untimed option."
+    }
+  },
+  {
+    "id": "pocket-basketball",
+    "title": "Pocket College Hoops",
+    "subtitle": "Call the play. Chase the campus crown.",
+    "description": "Play top-down 5-on-5 college basketball with 16 programs, original fictional arcade rosters, offensive and defensive playbooks, practice, and an eight-team Campus Cup. Solo against the CPU with keyboard or touch controls.",
+    "type": "games",
+    "subtype": "Sports",
+    "tags": [
+      "Basketball",
+      "College",
+      "Top-down",
+      "Solo",
+      "Arcade",
+      "Playbooks",
+      "Tournament",
+      "Touch",
+      "Keyboard"
+    ],
+    "art": "basketball",
+    "url": "https://dfe-pocket-basketball.onrender.com/",
+    "linkKind": "app",
+    "sourceUrl": "https://github.com/shnider42/daily_flyer/tree/feat/pocket-basketball/games/pocket-basketball",
+    "createdAt": "2026-11-27",
+    "datePrecision": "day",
+    "dateSource": "First Pocket College Hoops build in its DFE project thread; America/New_York calendar date.",
+    "aliases": [
+      "Pocket Basketball",
+      "College Basketball",
+      "PCH",
+      "Campus Cup",
+      "Pocket Sports Basketball"
+    ],
+    "updatedAt": "2026-11-29",
+    "updateSummary": "Reliable nearest-player switching, quick layups and dunks, visible inbound passes, playable free throws and moving officials make possessions and restarts easier to follow.",
+    "updateSource": "https://github.com/shnider42/daily_flyer/commit/4bb6dbc373079636f73d984440f03f18a0583931",
+    "device": {
+      "best": "mobile",
+      "note": "Use the left stick and action buttons on a phone, or keyboard movement and shooting on desktop. The court adapts to portrait and landscape."
+    }
+  },
+  {
+    "id": "downsight",
+    "title": "DownSight",
+    "subtitle": "A deliberate first-person range simulator",
+    "description": "Practice with 25 weapon simulations, independent loading and action controls, nine material-specific target sets and scored challenges in a detailed outdoor range.",
+    "type": "games",
+    "subtype": "Simulation",
+    "tags": [
+      "First-person",
+      "Target shooting",
+      "Simulation",
+      "Practice",
+      "Solo",
+      "Keyboard",
+      "Touch",
+      "Target materials",
+      "Binoculars",
+      "Sound design"
+    ],
+    "art": "downsight",
+    "url": "https://dfe-downsight.onrender.com/",
+    "linkKind": "app",
+    "sourceUrl": "https://github.com/shnider42/daily_flyer/tree/feat/downsight/games/downsight",
+    "createdAt": "2026-12-01",
+    "datePrecision": "day",
+    "dateSource": "First DownSight build in its DFE project thread; America/New_York calendar date.",
+    "aliases": [
+      "Down Sight",
+      "DFE DownSight",
+      "Shooting range",
+      "Target range",
+      "Firearm simulator"
+    ],
+    "updatedAt": "2026-12-04",
+    "updateSummary": "The collection grows to 25 weapons with distinct muzzle, impact and material effects. Mobile adds native rack scrolling, a direct weapon picker, lower default aiming sensitivity, menu zoom and separate optics controls.",
+    "updateSource": "https://github.com/shnider42/daily_flyer/commit/dedf1d5d56761a04dc63d75fa627611730cd68fd",
+    "device": {
+      "best": "desktop",
+      "note": "Mouse aiming and separate keyboard actions suit desktop; mobile offers adjustable movement and look sticks with a separate Actions sheet."
+    }
+  },
+  {
+    "id": "northline",
+    "title": "Northline",
+    "subtitle": "Street & Circuit",
+    "description": "Build a six-car garage through city jobs, police pursuits, driving school and three circuits, or race and cruise with up to six players online.",
+    "type": "games",
+    "subtype": "Racing",
+    "tags": [
+      "Racing",
+      "Driving",
+      "Top-down",
+      "Solo",
+      "Multiplayer",
+      "6 players",
+      "Garage",
+      "Police pursuits"
+    ],
+    "art": "northline",
+    "url": "https://dfe-northline.onrender.com/",
+    "linkKind": "app",
+    "sourceUrl": "https://github.com/shnider42/daily_flyer/tree/feat/northline-racing/games/northline",
+    "createdAt": "2026-12-02",
+    "datePrecision": "day",
+    "dateSource": "First Northline build and Render deployment, 2 Dec 2026 in America/New_York; source commit c55afed786906cc183a48b9aa48f04859aa3da51.",
+    "aliases": [
+      "Northline Racing",
+      "Street & Circuit",
+      "Street and Circuit",
+      "DFE racing"
+    ],
+    "updatedAt": "2026-12-02",
+    "updateSummary": "Private rooms support two to six racers, synchronized circuit races and shared city cruising, with room codes and invite links.",
+    "updateSource": "https://github.com/shnider42/daily_flyer/commit/a258b2d5de878e080c825a520b44df2281b852f5",
+    "device": {
+      "best": "both",
+      "note": "Keyboard driving on desktop, or a steering stick and customizable ABXY controls on a phone."
+    }
+  },
+  {
+    "id": "tight-lines",
+    "title": "Tight Lines",
+    "subtitle": "Six waters. Six ways to fish.",
+    "description": "Fish lakes, rivers and offshore waters with six methods, tackle upgrades and a catch journal, solo or with up to six anglers in online rooms and competitions.",
+    "type": "games",
+    "subtype": "Fishing",
+    "tags": [
+      "Fishing",
+      "Top-down",
+      "Solo",
+      "Multiplayer",
+      "6 players",
+      "Competitions",
+      "Exploration",
+      "Fly fishing",
+      "Deep sea",
+      "Shore fishing"
+    ],
+    "art": "tight-lines",
+    "url": "https://dfe-tight-lines.onrender.com/",
+    "linkKind": "app",
+    "sourceUrl": "https://github.com/shnider42/daily_flyer/tree/feat/tight-lines/games/tight-lines",
+    "createdAt": "2026-12-02",
+    "datePrecision": "day",
+    "dateSource": "First Tight Lines build, 2 Dec 2026 in America/New_York; source commit 2b36ac389191128f67117e85ff7c798f186ff298.",
+    "aliases": [
+      "TightLines",
+      "DFE fishing",
+      "Fishing game"
+    ],
+    "updatedAt": "2026-12-02",
+    "updateSummary": "Online rooms bring up to six anglers into shared waters and live competitions, with invite links, reconnect support and saved catches and rewards.",
+    "updateSource": "https://github.com/shnider42/daily_flyer/commit/ffa323d765f96d7565d713e51fd45761650db47b",
+    "device": {
+      "best": "both",
+      "note": "Aim and cast with mouse and keyboard, or use adjustable movement, rod-aiming and cast controls on touchscreens."
+    }
+  },
+  {
+    "id": "rift-city",
+    "title": "Rift City",
+    "subtitle": "Foundry Ward",
+    "description": "Explore a compact 3D industrial ward, recover a courier beacon, and practice jumping and dashing around a city hub with sealed exits. An early exploration prototype.",
+    "type": "games",
+    "subtype": "Exploration",
+    "tags": [
+      "3D",
+      "Solo",
+      "Exploration",
+      "Prototype",
+      "City",
+      "Platforming",
+      "Touch",
+      "Keyboard",
+      "Gamepad"
+    ],
+    "art": "rift-city",
+    "url": "https://dfe-rift-city.onrender.com/",
+    "linkKind": "app",
+    "sourceUrl": "https://github.com/shnider42/daily_flyer/tree/feat/rift-city/games/rift-city",
+    "createdAt": "2026-11-28",
+    "datePrecision": "day",
+    "dateSource": "First Rift City build and Render deployment, 28 Nov 2026 in America/New_York; source commit 45c166799273f805fcc5de84ba2f427619d894f3.",
+    "aliases": [
+      "Foundry Ward",
+      "RiftCity",
+      "DFE 3D city"
+    ],
+    "updatedAt": "2026-11-28",
+    "updateSummary": "Dual analog sticks and an ABXY layout add touch movement, camera control, jumping and dashing to the Foundry Ward prototype.",
+    "updateSource": "https://github.com/shnider42/daily_flyer/commit/3e545298d6bffe2ac53677dd504448b2e32f76e3",
+    "device": {
+      "best": "desktop",
+      "note": "Keyboard movement and mouse camera control suit this early 3D prototype; dual-stick touch and gamepad controls are also available."
+    }
+  },
+  {
+    "id": "riftline",
+    "title": "Riftline",
+    "subtitle": "Three lanes. Six heroes. One objective.",
+    "description": "Choose one of six heroes, push three lanes, clear jungle camps and destroy the enemy core in 3v3 matches with bots or up to six online players.",
+    "type": "games",
+    "subtype": "MOBA",
+    "tags": [
+      "MOBA",
+      "Top-down",
+      "3v3",
+      "Multiplayer",
+      "6 players",
+      "Heroes",
+      "Jungle",
+      "Solo",
+      "Keyboard",
+      "Touch"
+    ],
+    "art": "riftline",
+    "url": "https://dfe-riftline.onrender.com/",
+    "linkKind": "app",
+    "sourceUrl": "https://github.com/shnider42/daily_flyer/tree/feat/riftline/games/riftline",
+    "createdAt": "2026-12-03",
+    "datePrecision": "day",
+    "dateSource": "First Riftline build, 3 Dec 2026 in America/New_York; source commit 082423c8f6b893fc65b3efa592846dd3f8376d9d.",
+    "aliases": [
+      "Rift Line",
+      "DFE MOBA",
+      "DFE 3v3"
+    ],
+    "device": {
+      "best": "desktop",
+      "note": "WASD movement, mouse aiming and rebindable abilities suit desktop; adjustable twin-stick controls also support touchscreens."
+    }
+  },
+  {
+    "id": "rising-earth",
+    "title": "Rising Earth",
+    "subtitle": "A Dragon Ball Z fan adventure",
+    "description": "Train, fly and battle through an early Dragon Ball Z action RPG, with Earth as the main chapter, smaller Namek and King Kai areas, mentor requests, ki techniques and destructible scenery.",
+    "type": "games",
+    "subtype": "Action RPG",
+    "tags": [
+      "3D",
+      "Action RPG",
+      "Solo",
+      "Exploration",
+      "Flight",
+      "Training",
+      "Ki",
+      "Destruction",
+      "Keyboard",
+      "Touch"
+    ],
+    "art": "rising-earth",
+    "url": "https://dfe-rising-earth.onrender.com/",
+    "linkKind": "app",
+    "sourceUrl": "https://github.com/shnider42/daily_flyer/tree/feat/rising-earth/games/rising-earth",
+    "createdAt": "2026-12-03",
+    "datePrecision": "day",
+    "dateSource": "First public Rising Earth Render service recorded on 3 Dec 2026; America/New_York calendar date.",
+    "aliases": [
+      "RisingEarth",
+      "DFE Dragon Ball",
+      "Dragon Ball Z",
+      "DBZ",
+      "Saiyan",
+      "Krillin",
+      "Destructo Disc"
+    ],
+    "updatedAt": "2026-12-03",
+    "updateSummary": "The early single-player build adds distinct characters, six optional mentor requests, Dragon Radar and Bulma’s Capsule workshop, alongside rebindable actions, flight and scenery destruction.",
+    "updateSource": "https://github.com/shnider42/daily_flyer/commit/817d5e888965ef35d7898dcfb4fb2ca32b3e8c01",
+    "device": {
+      "best": "desktop",
+      "note": "Keyboard movement, mouse camera control and rebindable actions suit 3D flight and combat; adjustable twin-stick touch controls are also available."
+    }
+  },
+  {
+    "id": "hollow-reach",
+    "title": "Hollow Reach",
+    "subtitle": "A station gone silent.",
+    "description": "Survive an abandoned station in an original top-down sci-fi horror chapter. Explore eleven connected spaces, target enemy limbs, and use stasis, kinesis and stomps while managing ammunition and supplies.",
+    "type": "games",
+    "subtype": "Survival horror",
+    "tags": [
+      "Top-down",
+      "Survival horror",
+      "Sci-fi",
+      "Solo",
+      "Exploration",
+      "Limb targeting",
+      "Stasis",
+      "Kinesis",
+      "Keyboard",
+      "Touch"
+    ],
+    "art": "hollow-reach",
+    "url": "https://dfe-hollow-reach.onrender.com/",
+    "linkKind": "app",
+    "sourceUrl": "https://github.com/shnider42/daily_flyer/tree/feat/hollow-reach/games/hollow-reach",
+    "createdAt": "2026-12-03",
+    "datePrecision": "day",
+    "dateSource": "First public Hollow Reach Render service recorded on 3 Dec 2026; America/New_York calendar date.",
+    "aliases": [
+      "HollowReach",
+      "DFE horror",
+      "DFE space horror",
+      "Dead Space inspired"
+    ],
+    "updatedAt": "2026-12-03",
+    "updateSummary": "Wall- and door-clipped visibility, searching enemies and two optional station areas add the Roll Call route, with checkpoint-compatible progression and a recoverable journal.",
+    "updateSource": "https://github.com/shnider42/daily_flyer/commit/138e1632d9915b5e4e9568ebe069c30547c90742",
+    "device": {
+      "best": "desktop",
+      "note": "Mouse aiming and rebindable keys suit precise combat; adjustable twin-stick touch controls also support phones and tablets."
+    }
+  },
+  {
+    "id": "the-long-reckoning",
+    "title": "The Long Reckoning",
+    "subtitle": "War, propaganda and responsibility, 1918–1945",
+    "description": "Follow a fictional German veteran through a 1918–1945 solo campaign, or enter historical battle co-op with up to three players. Top-down squad combat combines personal choices, sourced history, expanded operations and adjustable story depth.",
+    "type": "games",
+    "subtype": "Historical shooter",
+    "tags": [
+      "History",
+      "WWI",
+      "WWII",
+      "Top-down",
+      "Tactics",
+      "Narrative",
+      "Education",
+      "Solo",
+      "Keyboard",
+      "Touch",
+      "Prototype",
+      "Co-op",
+      "Multiplayer",
+      "Online",
+      "3 players",
+      "Destructible environments"
+    ],
+    "art": "the-long-reckoning",
+    "url": "https://dfe-the-long-reckoning.onrender.com/",
+    "linkKind": "app",
+    "sourceUrl": "https://github.com/shnider42/daily_flyer/tree/feat/the-long-reckoning/games/reckoning",
+    "createdAt": "2026-12-09",
+    "datePrecision": "day",
+    "dateSource": "First The Long Reckoning build recorded on 9 Dec 2026; America/New_York calendar date.",
+    "aliases": [
+      "Reckoning",
+      "TheLongReckoning",
+      "DFE historical campaign",
+      "Karl Adler"
+    ],
+    "updatedAt": "2026-12-11",
+    "updateSummary": "Online battle co-op for up to three players joins expanded WWII operations, destructible terrain, fuller settings, smoother visibility and a Brief story option. Room codes and invite links connect independent soldiers, with AI filling empty positions.",
+    "updateSource": "https://github.com/shnider42/daily_flyer/commit/0d5a3c4d081cc5e4eddf049f3f8bf97a7c3f1012",
+    "device": {
+      "best": "both",
+      "note": "Rebindable keyboard and mouse controls or adjustable twin-stick touch controls; historical reading and campaign choices work on either screen."
+    }
+  },
+  {
+    "id": "mayhem-managed",
+    "title": "MayhemManaged",
+    "subtitle": "Campaigns, projects and client context",
+    "description": "Organize a client’s campaigns, Dayboard-powered project tasks, calendar, notes and persona evidence in one workspace. Explore a fictional example or use a private account, with guided imports and source setup. Client work stays separate from personal Dayboard boards.",
+    "type": "tools",
+    "subtype": "Client workspace",
+    "tags": [
+      "Marketing",
+      "Campaigns",
+      "Tasks",
+      "Calendar",
+      "Notes",
+      "Personas",
+      "Sources",
+      "GitHub",
+      "Slack",
+      "Microsoft Teams",
+      "ClickUp",
+      "CSV",
+      "Imports",
+      "Projects",
+      "Dayboard",
+      "Recurring tasks"
+    ],
+    "art": "mayhem-managed",
+    "url": "https://dfe-mayhemmanaged.onrender.com/",
+    "linkKind": "app",
+    "sourceUrl": "https://github.com/shnider42/daily_flyer/tree/feat/mayhem-managed/apps/mayhem-managed",
+    "createdAt": "2026-12-08",
+    "datePrecision": "day",
+    "dateSource": "First MayhemManaged implementation commit 54699f8faad19090abef6b9d7d9ff39ca2d15042, December 8, 2026; America/New_York calendar date.",
+    "aliases": [
+      "Mayhem Managed",
+      "Mayhem",
+      "Client dashboard",
+      "Marketing workspace"
+    ],
+    "updatedAt": "2026-12-12",
+    "updateSummary": "Project tools now use Dayboard’s shared core for task cards, priorities, checklists, recurrence, project filters, Today pinning and archive/restore. Client work remains separate from personal Dayboard boards; guided Sources and practice imports remain available.",
+    "updateSource": "https://github.com/shnider42/daily_flyer/commit/4bae8aa3c70ed690456045c84c2a56812ce647b5",
+    "device": {
+      "best": "desktop",
+      "note": "Campaign tables, project boards and source previews are easiest on a larger screen; mobile supports quick reviews and task checks."
+    }
+  },
+  {
+    "id": "instrument-journey",
+    "title": "Instrument Journey",
+    "subtitle": "Know the instrument. Keep the story.",
+    "description": "Explore five guitar profiles, visual component maps and source-backed care notes, with an individual workbench, browser-local ownership records and backup tools for each instrument.",
+    "type": "tools",
+    "subtype": "Instrument workshop",
+    "tags": [
+      "Guitars",
+      "Instruments",
+      "Care",
+      "Workshop",
+      "Local storage",
+      "Backup"
+    ],
+    "art": "instrument-journey",
+    "url": "https://jbmw.onrender.com/?theme=instrument_journey",
+    "linkKind": "app",
+    "sourceUrl": "https://github.com/shnider42/daily_flyer/blob/agent/garage-recovery/daily_flyer/themes/instrument_journey.py",
+    "createdAt": "2026-10-02",
+    "datePrecision": "day",
+    "dateSource": "First Instrument Journey implementation commit 94709698c8e614c1f53a94d4a47cef07c9441e14, October 2, 2026 at 21:13 America/New_York.",
+    "aliases": [
+      "Guitar Journey",
+      "Guitar Room",
+      "Instrument workbench"
+    ],
+    "device": {
+      "best": "both",
+      "note": "Browse instrument and care notes on a phone; use a larger screen for component maps and detailed ownership records."
+    }
+  },
+  {
+    "id": "huddle-soccer",
+    "title": "Huddle Soccer",
+    "subtitle": "Your club, your season",
+    "description": "Follow soccer fixtures, results, standings and club context in English, Polish or Brazilian Portuguese, with score hiding and adjustable catch-up depth. English and Polish start with Arsenal; Portuguese starts with Manchester City.",
+    "type": "catch-up",
+    "subtype": "Soccer",
+    "tags": [
+      "Soccer",
+      "Football",
+      "Catch up",
+      "English",
+      "Polish",
+      "Brazilian Portuguese",
+      "Arsenal",
+      "Manchester City",
+      "Fixtures",
+      "Standings"
+    ],
+    "art": "huddle-soccer",
+    "url": "https://dfe-nfl-catch-up.onrender.com/soccer/",
+    "linkKind": "app",
+    "sourceUrl": "https://github.com/shnider42/daily_flyer/tree/feat/nfl-catch-up/nfl_catchup/soccer",
+    "createdAt": "2026-11-14",
+    "datePrecision": "day",
+    "dateSource": "First Huddle soccer edition commit 05a2ac047adeeb2d43e7021423f59a8e17a1bb83, November 14, 2026 at 16:37 America/New_York.",
+    "aliases": [
+      "Soccer Catch Up",
+      "Soccer Catch-up",
+      "Futebol",
+      "Polski",
+      "Polish soccer",
+      "Huddle Futebol"
+    ],
+    "updatedAt": "2026-11-29",
+    "updateSummary": "English, Polish and Brazilian Portuguese editions save language and club choices, with Henry photography for English/Polish and smoother mobile navigation.",
+    "updateSource": "https://github.com/shnider42/daily_flyer/commit/17f0e5dc7f639a41e7145fb4db02f7a5daf8a24c",
+    "device": {
+      "best": "mobile",
+      "note": "Short club briefings, fixture cards and score hiding suit catching up on a phone; tables also work on desktop."
+    }
+  },
+  {
+    "id": "scrum-daily",
+    "title": "Scrum Daily",
+    "subtitle": "A small personal backlog",
+    "description": "An early personal planning board with Backlog, In Progress and Done columns, career and personal filters, editable sprint names and browser-local tasks and notes.",
+    "type": "tools",
+    "subtype": "Personal board",
+    "tags": [
+      "Tasks",
+      "Planning",
+      "Backlog",
+      "Sprints",
+      "Career",
+      "Personal",
+      "Local storage",
+      "Early build"
+    ],
+    "art": "scrum-daily",
+    "url": "https://daily-flyer.onrender.com/?theme=scrum_daily",
+    "linkKind": "app",
+    "sourceUrl": "https://github.com/shnider42/daily_flyer/blob/master/daily_flyer/themes/scrum_daily.py",
+    "createdAt": "2026-04-13",
+    "datePrecision": "day",
+    "dateSource": "First Scrum Daily implementation commit 82e7afac8cb28a64b4ce13bbedb98f402cece72e, April 13, 2026; America/New_York calendar date.",
+    "aliases": [
+      "Scrum Board",
+      "Sprint board",
+      "Personal backlog"
+    ],
+    "device": {
+      "best": "desktop",
+      "note": "A keyboard helps with task notes and sprint planning; columns stack on smaller screens."
+    }
+  },
+  {
+    "id": "arcade-classics",
+    "title": "Arcade Classics",
+    "subtitle": "Five games in one card wall",
+    "description": "Play five compact retro-inspired mini-games: Missile Command, Frogger, Asteroids, Galaga and Pitfall, each with its own score, lives and restart control. An early DailyFlyer arcade collection.",
+    "type": "games",
+    "subtype": "Arcade",
+    "tags": [
+      "Retro",
+      "Mini-games",
+      "Solo",
+      "Keyboard",
+      "Mouse",
+      "Early build"
+    ],
+    "art": "arcade-classics",
+    "url": "https://daily-flyer.onrender.com/?theme=arcade_classics",
+    "linkKind": "app",
+    "sourceUrl": "https://github.com/shnider42/daily_flyer/blob/master/daily_flyer/themes/arcade_classics.py",
+    "createdAt": "2026-04-14",
+    "datePrecision": "day",
+    "dateSource": "First Arcade Classics implementation commit 7f8b52c693ea1254150da5c6eb3a2fd314cd6733, April 14, 2026; America/New_York calendar date.",
+    "aliases": [
+      "Missile Command",
+      "Frogger",
+      "Asteroids",
+      "Galaga",
+      "Pitfall",
+      "Arcade card wall"
+    ],
+    "device": {
+      "best": "desktop",
+      "note": "Keyboard controls are needed for three games; Missile Command supports tap aiming and Frogger has direction buttons."
+    }
+  },
+  {
+    "id": "nissan-z-daily",
+    "title": "Nissan Z Daily",
+    "subtitle": "Heritage, horsepower and garage lore",
+    "description": "Browse daily selections of Z-car history, terminology, model profiles and video-game appearances, with photo cards and previous/next-day navigation.",
+    "type": "stories",
+    "subtype": "Automotive daily",
+    "tags": [
+      "Nissan",
+      "Datsun",
+      "Cars",
+      "Automotive history",
+      "Daily reading"
+    ],
+    "art": "nissan-z-daily",
+    "url": "https://daily-flyer.onrender.com/?theme=nissan_z",
+    "linkKind": "app",
+    "sourceUrl": "https://github.com/shnider42/daily_flyer/blob/master/daily_flyer/themes/nissan_z.py",
+    "createdAt": "2026-05-07",
+    "datePrecision": "day",
+    "dateSource": "First Nissan Z Daily implementation commit 258c9bd2dd1e8de591719eff5ef726f18e314b55, May 7, 2026 at 11:27 America/New_York.",
+    "aliases": [
+      "Nissan Z",
+      "Z-car",
+      "Fairlady",
+      "240Z",
+      "350Z",
+      "370Z"
+    ],
+    "device": {
+      "best": "mobile",
+      "note": "Short photo-led reading cards fit a phone; browse across dates on either screen."
+    }
   }
 ]
